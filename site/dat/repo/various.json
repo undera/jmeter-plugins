@@ -4003,7 +4003,7 @@
   {
     "id": "maxoperf-llm",
     "name": "MaxoPerf LLM Streaming Sampler",
-    "description": "Streaming LLM sampler for OpenAI-compatible and Anthropic APIs. Compared with other SSE and LLM plugins: one element covers both providers, token counts are the usage the server reports (never estimated), a cut stream is a failure, and time to first token can optionally get its own result row.",
+    "description": "Streaming LLM sampler for OpenAI-compatible and Anthropic APIs. Reports time to first token as latency, uses server-reported token counts, fails a truncated stream, and can optionally emit time to first token as a separate result row.",
     "helpUrl": "https://github.com/MaxoPerf/load-testing-plugins/tree/main/jmeter/llm",
     "screenshotUrl": "https://raw.githubusercontent.com/MaxoPerf/load-testing-plugins/main/jmeter/llm/screenshot.png",
     "vendor": "MaxoPerf",

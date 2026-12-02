@@ -3077,8 +3077,8 @@
   {
     "id": "feather-wand-jmeter-ai-agent",
     "name": "Feather Wand - JMeter AI Agent",
-    "description": "Add AI Agent to JMeter",
-    "screenshotUrl": "https://raw.githubusercontent.com/QAInsights/jmeter-ai/main/images/Feather-Wand-AI-Agent-JMeter.png",
+    "description": "AI assistant and autonomous agent for Apache JMeter. Chat with Claude, OpenAI, Google Gemini, DeepSeek, Grok, Meta Muse, AWS Bedrock, Ollama or Apple on-device models, or sign in with your ChatGPT/Codex or Claude Code account, without leaving the JMeter GUI.<ul><li><b>Agent Mode</b>: describe a load test in plain English and the agent builds and edits the test plan for you with 21 JMeter tools, from Thread Groups and samplers to assertions and listeners.</li><li><b>Extract this</b>: highlight a value in View Results Tree and get JSON, CSS selector, regex or boundary extractors that are verified against the real response. Correlation without guesswork, and it works without an API key.</li><li><b>Context-aware commands</b>: @this, @testplan, @optimize, @lint, @sla and @wrap review and tune the plan you have open.</li><li><b>JSR223 refactoring</b>: right-click a Groovy script to refactor, format or add functions.</li><li><b>AI CLI terminal</b>: run Claude Code, OpenAI Codex, OpenCode or Grok CLI in a JMeter tab.</li><li><b>MCP server</b>: let Claude Code, Cursor, Codex or any MCP client read, edit, run and analyze the open test plan.</li><li>Attach jmeter.log or JTL results for error and percentile analysis, record browser flows, and export conversations to Markdown or HTML.</li></ul>Requires Java 17 or later. Ollama and Apple on-device need no API key; for the other providers, add a key to user.properties using the quick-start file in the documentation.",
+    "screenshotUrl": "https://raw.githubusercontent.com/QAInsights/jmeter-ai/refs/heads/main/images/Feather-Wand-AI-Agent-JMeter.png",
     "helpUrl": "https://github.com/QAInsights/jmeter-ai",
     "vendor": "QAInsights.com",
     "markerClass": "org.qainsights.jmeter.ai.gui.AI",
@@ -3394,6 +3394,30 @@
       "3.9.0": {
         "changes": "NEW: Apple Foundational Models support and other bug fixes ",
         "downloadUrl": "https://github.com/QAInsights/jmeter-ai/releases/download/v3.9.0/jmeter-agent-3.9.0.jar",
+        "depends": [
+          "jmeter-core",
+          "jmeter-components"
+        ]
+      },
+      "4.0.0": {
+        "changes": "NEW: Workload Designer, Connection Provider, Workload Preflight, OpenRouter support, Context Aware suggestions, minor enhancements, slimmer JAR and bug fixes. enabled by default (opt out via jmeter.ai.telemetry.enabled=false or FEATHER_WAND_TELEMETRY=0).",
+        "downloadUrl": "https://github.com/QAInsights/jmeter-ai/releases/download/v4.0.0/jmeter-agent-4.0.0.jar",
+        "depends": [
+          "jmeter-core",
+          "jmeter-components"
+        ]
+      },
+      "4.0.1": {
+        "changes": "NEW: Save tokens; OpenCode v2 compatibility and minor fixes. Telemetry enabled by default (opt out via jmeter.ai.telemetry.enabled=false or FEATHER_WAND_TELEMETRY=0).",
+        "downloadUrl": "https://github.com/QAInsights/jmeter-ai/releases/download/v4.0.1/jmeter-agent-4.0.1.jar",
+        "depends": [
+          "jmeter-core",
+          "jmeter-components"
+        ]
+      },
+      "4.0.2": {
+        "changes": "NEW: AI powered test data generation; Parameterize this - brand new feature on data parameterization; Revamped chat input; Minor bug fixes and more . Telemetry enabled by default (opt out via jmeter.ai.telemetry.enabled=false or FEATHER_WAND_TELEMETRY=0).",
+        "downloadUrl": "https://github.com/QAInsights/jmeter-ai/releases/download/v4.0.2/jmeter-agent-4.0.2.jar",
         "depends": [
           "jmeter-core",
           "jmeter-components"
@@ -3915,8 +3939,8 @@
   {
     "id": "reportportal-jmeter",
     "name": "ReportPortal Performance Reporter (official)",
-    "description": "Official ReportPortal Backend Listener for JMeter. Reports aggregated latency percentiles (HdrHistogram), error rate, optional SLA quality gate, and failed sample details into a ReportPortal launch. Optionally attaches the native JMeter HTML dashboard as a ZIP. <ul><li>Add a Backend Listener</li><li>Set implementation to <code>com.epam.reportportal.jmeter.PerformanceReporterClient</code></li><li>Set ReportPortal_URL, Project_Name (project slug, not numeric id), and API_Token</li><li>Docs: <a href=\"https://github.com/reportportal/plugins-performance#jmeter-plugin\">setup guide</a></li></ul>",
-    "helpUrl": "https://github.com/reportportal/plugins-performance#jmeter-plugin",
+    "description": "Official ReportPortal Backend Listener for JMeter. Reports aggregated latency percentiles (HdrHistogram), error rate, optional SLA quality gate, and failed sample details into a ReportPortal launch. Optionally attaches the native JMeter HTML dashboard as a ZIP. <ul><li>Add a Backend Listener</li><li>Set implementation to <code>com.epam.reportportal.jmeter.PerformanceReporterClient</code></li><li>Set ReportPortal_URL, Project_Name (project slug, not numeric id), and API_Token</li><li>Docs: <a href=\"https://github.com/reportportal/agent-performance-jmeter#readme\">setup guide</a></li></ul>",
+    "helpUrl": "https://github.com/reportportal/agent-performance-jmeter#readme",
     "screenshotUrl": "https://raw.githubusercontent.com/reportportal/plugins-performance/main/media/reportportal-performance-launches.png",
     "vendor": "ReportPortal",
     "markerClass": "com.epam.reportportal.jmeter.PerformanceReporterClient",
@@ -3927,6 +3951,12 @@
       "1.0.0": {
         "changes": "Initial official release: Backend Listener with SLA, per-request metrics, failed sample history, optional HTML dashboard ZIP.",
         "downloadUrl": "https://github.com/reportportal/plugins-performance/releases/download/jmeter-v1.0.0/plugin-jmeter-1.0.0-shaded.jar",
+        "libs": {},
+        "depends": []
+      },
+      "1.1.0": {
+        "changes": "Migrated to the standalone agent-performance-jmeter repo. Uses the commons-performance-java 1.1.0 library from Maven Central. Adds the optional min throughput SLA and sends usage statistics to Google Analytics (disable with AGENT_NO_ANALYTICS).",
+        "downloadUrl": "https://github.com/reportportal/agent-performance-jmeter/releases/download/v1.1.0/plugin-jmeter-1.1.0-shaded.jar",
         "libs": {},
         "depends": []
       }
@@ -3962,6 +3992,62 @@
       "1.1.2": {
         "changes": "Stable release: interval EXECUTE/SKIP per thread, retry, jitter, dynamic interval, token TTL helpers, nested controller compatibility. Target JMeter 5.6.3, Java 8 bytecode.",
         "downloadUrl": "https://github.com/GeorgeKalyaev/jmeter-interval-controller/releases/download/v1.1.2/jmeter-interval-controller-1.1.2.jar"
+      }
+    }
+  },
+  {
+    "id": "io.phaseanalyzer-performance-phase-analyzer",
+    "name": "JMeter Performance Phase Analyzer",
+    "description": "A JMeter listener for phase-aware performance analysis of ramp-up, steady load, ramp-down and complete execution. Includes live metrics, Thread Group selection, offline HTML reports and Excel exports.",
+    "screenshotUrl": "https://raw.githubusercontent.com/srenevasanks/jmeter-performance-phase-analyzer/main/screenshots/listener/dashboard-running.png",
+    "helpUrl": "https://github.com/srenevasanks/jmeter-performance-phase-analyzer/blob/main/README.md",
+    "vendor": "Srenevasan",
+    "markerClass": "io.phaseanalyzer.PhaseAnalyzerListener",
+    "componentClasses": [
+      "io.phaseanalyzer.PhaseAnalyzerListener",
+      "io.phaseanalyzer.PhaseAnalyzerGui"
+    ],
+    "versions": {
+      "1.0.0": {
+        "changes": "Initial public release with phase-aware metrics, live dashboard, HTML reporting and Excel export.",
+        "downloadUrl": "https://github.com/srenevasanks/jmeter-performance-phase-analyzer/releases/download/v1.0.0/jmeter-performance-phase-analyzer-1.0.0.jar"
+      }
+    }
+  },
+  {
+    "id": "maxoperf-llm",
+    "name": "MaxoPerf LLM Streaming Sampler",
+    "description": "Streaming LLM sampler for OpenAI-compatible and Anthropic APIs. Reports time to first token as latency, uses server-reported token counts, fails a truncated stream, and can optionally emit time to first token as a separate result row.",
+    "helpUrl": "https://github.com/MaxoPerf/load-testing-plugins/tree/main/jmeter/llm",
+    "screenshotUrl": "https://raw.githubusercontent.com/MaxoPerf/load-testing-plugins/main/jmeter/llm/screenshot.png",
+    "vendor": "MaxoPerf",
+    "markerClass": "com.maxoperf.jmeter.llm.LlmStreamingSampler",
+    "componentClasses": [
+      "com.maxoperf.jmeter.llm.LlmStreamingSampler",
+      "com.maxoperf.jmeter.llm.LlmTtftResultSampler"
+    ],
+    "versions": {
+      "0.1.0": {
+        "changes": "First release.",
+        "downloadUrl": "https://github.com/MaxoPerf/load-testing-plugins/releases/download/jmeter-llm-v0.1.0/maxoperf-jmeter-llm-0.1.0.jar"
+      }
+    }
+  },
+  {
+    "id": "maxoperf-oauth2",
+    "name": "MaxoPerf OAuth2 Token",
+    "description": "Shared, auto-refreshing OAuth2 access tokens: client credentials, password, refresh token, authorization code with PKCE (scripted or interactive) and device code, with one config element and three functions.",
+    "helpUrl": "https://github.com/MaxoPerf/load-testing-plugins/tree/main/jmeter/oauth2",
+    "screenshotUrl": "https://raw.githubusercontent.com/MaxoPerf/load-testing-plugins/main/jmeter/oauth2/screenshot.png",
+    "vendor": "MaxoPerf",
+    "markerClass": "com.maxoperf.jmeter.oauth2.OAuth2TokenConfig",
+    "componentClasses": [
+      "com.maxoperf.jmeter.oauth2.OAuth2TokenConfig"
+    ],
+    "versions": {
+      "0.1.0": {
+        "changes": "First release.",
+        "downloadUrl": "https://github.com/MaxoPerf/load-testing-plugins/releases/download/jmeter-oauth2-v0.1.0/maxoperf-jmeter-oauth2-0.1.0.jar"
       }
     }
   }

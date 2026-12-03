@@ -3422,6 +3422,14 @@
           "jmeter-core",
           "jmeter-components"
         ]
+      },
+      "4.0.3": {
+        "changes": "NEW: New Welcome Card; polished UI/UX; Minor bug fixes and more. Telemetry enabled by default (opt out via jmeter.ai.telemetry.enabled=false or FEATHER_WAND_TELEMETRY=0).",
+        "downloadUrl": "https://github.com/QAInsights/jmeter-ai/releases/download/v4.0.3/jmeter-agent-4.0.3.jar",
+        "depends": [
+          "jmeter-core",
+          "jmeter-components"
+        ]
       }
     }
   },

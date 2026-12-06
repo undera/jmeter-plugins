@@ -4058,5 +4058,24 @@
         "downloadUrl": "https://github.com/MaxoPerf/load-testing-plugins/releases/download/jmeter-oauth2-v0.1.0/maxoperf-jmeter-oauth2-0.1.0.jar"
       }
     }
+  },
+  {
+    "id": "jmeter-import-plugin",
+    "name": "Postman, HAR & OpenAPI Importer",
+    "description": "Import Postman collections, HAR files, and Swagger/OpenAPI (JSON/YAML) specs into Apache JMeter (.jmx) test plans directly from the Tools menu. Supports GraphQL, environments, host filtering, and offline conversion.",
+    "vendor": "praveen2410-pk",
+    "screenshotUrl": "https://raw.githubusercontent.com/praveen2410-pk/jmeter-import-plugin/main/docs/samples/sc1.png",
+    "helpUrl": "https://github.com/praveen2410-pk/jmeter-import-plugin/blob/main/README.md",
+    "markerClass": "com.localtools.jmeter.importer.ImportCommand",
+    "componentClasses": [
+      "com.localtools.jmeter.importer.ImportCommand",
+      "com.localtools.jmeter.importer.ImportDialog"
+    ],
+    "versions": {
+      "1.1.0": {
+        "changes": "Import dialog with request preview and host filter; HAR timers, cookies, assertions and pages; Postman environments, OAuth2, scripts as JSR223 processors and test assertions; Swagger/OpenAPI 2.0/3.x JSON and YAML; GraphQL sampler support and CLI converter. For more details see: https://github.com/praveen2410-pk/jmeter-import-plugin/releases",
+        "downloadUrl": "https://github.com/praveen2410-pk/jmeter-import-plugin/releases/download/v1.1.0/jmeter-import-plugin-1.1.0.jar"
+      }
+    }
   }
 ]

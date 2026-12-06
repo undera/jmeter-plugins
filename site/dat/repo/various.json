@@ -3430,6 +3430,14 @@
           "jmeter-core",
           "jmeter-components"
         ]
+      },
+      "4.0.4": {
+        "changes": "NEW: Image upload; UI/UX Polish, Preferences, and minor bug fixes. Telemetry enabled by default (opt out via jmeter.ai.telemetry.enabled=false or FEATHER_WAND_TELEMETRY=0).",
+        "downloadUrl": "https://github.com/QAInsights/jmeter-ai/releases/download/v4.0.4/jmeter-agent-4.0.4.jar",
+        "depends": [
+          "jmeter-core",
+          "jmeter-components"
+        ]
       }
     }
   },

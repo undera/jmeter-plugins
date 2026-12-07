@@ -4085,5 +4085,26 @@
         "downloadUrl": "https://github.com/praveen2410-pk/jmeter-import-plugin/releases/download/v1.1.0/jmeter-import-plugin-1.1.0.jar"
       }
     }
+  },
+  {
+    "id": "jmeter-page-load-group",
+    "name": "Page Load Group",
+    "description": "Logic controller that sends its bzm - HTTP Samplers in parallel, like a browser loading a page. Reports every request as its own sample, plus one page sample timed from the first request sent to the last response received (or as the slowest request). Requires the BlazeMeter - HTTP Plugin.",
+    "screenshotUrl": "https://raw.githubusercontent.com/DavBox/jmeter-page-load-group/main/docs/screenshot.png",
+    "helpUrl": "https://github.com/DavBox/jmeter-page-load-group/blob/main/README.md",
+    "vendor": "DavBox",
+    "markerClass": "io.github.davbox.jmeter.pageloadgroup.PageLoadGroupController",
+    "componentClasses": [
+      "io.github.davbox.jmeter.pageloadgroup.gui.PageLoadGroupControllerGui"
+    ],
+    "versions": {
+      "0.1.2": {
+        "changes": "First release in the Plugins Manager. For details see https://github.com/DavBox/jmeter-page-load-group#changes",
+        "downloadUrl": "https://github.com/DavBox/jmeter-page-load-group/releases/download/v0.1.2/jmeter-page-load-group-0.1.2.jar",
+        "depends": [
+          "bzm-http2"
+        ]
+      }
+    }
   }
 ]

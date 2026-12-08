@@ -3438,6 +3438,14 @@
           "jmeter-core",
           "jmeter-components"
         ]
+      },
+      "4.0.5": {
+        "changes": "NEW: Brand new Design Language H3; All new UI/UX. Minor bug fixes. Telemetry enabled by default (opt out via jmeter.ai.telemetry.enabled=false or FEATHER_WAND_TELEMETRY=0).",
+        "downloadUrl": "https://github.com/QAInsights/jmeter-ai/releases/download/v4.0.5/jmeter-agent-4.0.5.jar",
+        "depends": [
+          "jmeter-core",
+          "jmeter-components"
+        ]
       }
     }
   },

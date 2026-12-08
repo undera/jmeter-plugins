@@ -4114,5 +4114,25 @@
         ]
       }
     }
+  },
+  {
+    "id": "jmeter-a2a-plugin",
+    "name": "A2A Protocol Plugin",
+    "description": "Load and performance testing plugin for Generative AI, LLM, and Agentic AI systems using the Agent2Agent (A2A) protocol. Simulates an A2A AI Client with Agent Card discovery, SendMessage, conditional async GetTask polling, View Results Tree sub-results, and an A2A Workflow Listener across A2A v1.0, v0.3, JSON-RPC 2.0, and HTTP+JSON REST",
+    "screenshotUrl": "https://raw.githubusercontent.com/praveen2410-pk/jmeter-a2a-plugin/main/sample/Code_Generated_Image.png",
+    "helpUrl": "https://github.com/praveen2410-pk/jmeter-a2a-plugin",
+    "vendor": "praveen2410-pk",
+    "markerClass": "com.a2a.jmeter.sampler.A2ASampler",
+    "componentClasses": [
+      "com.a2a.jmeter.sampler.A2ASampler",
+      "com.a2a.jmeter.sampler.A2ASamplerGui",
+      "com.a2a.jmeter.listener.A2AWorkflowListener"
+    ],
+    "versions": {
+      "1.0.0": {
+        "changes": "Initial v1.0.0 release supporting A2A v1.0, v0.3, and HTTP+JSON REST with conditional task polling.",
+        "downloadUrl": "https://github.com/praveen2410-pk/jmeter-a2a-plugin/releases/download/v1.0.0/jmeter-a2a-plugin-1.0.0.jar"
+      }
+    }
   }
 ]

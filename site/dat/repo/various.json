@@ -4132,6 +4132,18 @@
       "1.0.0": {
         "changes": "Initial v1.0.0 release supporting A2A v1.0, v0.3, and HTTP+JSON REST with conditional task polling.",
         "downloadUrl": "https://github.com/praveen2410-pk/jmeter-a2a-plugin/releases/download/v1.0.0/jmeter-a2a-plugin-1.0.0.jar"
+      },
+      "1.0.1": {
+        "changes": "Bug fixes and stability improvements.",
+        "downloadUrl": "https://github.com/praveen2410-pk/jmeter-a2a-plugin/releases/download/v1.0.1/jmeter-a2a-plugin-1.0.1.jar"
+      },
+      "1.0.2": {
+        "changes": "Bug fixes and improvements.",
+        "downloadUrl": "https://github.com/praveen2410-pk/jmeter-a2a-plugin/releases/download/v1.0.2/jmeter-a2a-plugin-1.0.2.jar"
+      },
+      "1.1.0": {
+        "changes": "v1.1.0 feature release with A2A protocol and workflow enhancements and support SSE + TTFT",
+        "downloadUrl": "https://github.com/praveen2410-pk/jmeter-a2a-plugin/releases/download/v1.1.0/jmeter-a2a-plugin-1.1.0.jar"
       }
     }
   }

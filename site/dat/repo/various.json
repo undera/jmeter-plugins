@@ -4146,5 +4146,23 @@
         "downloadUrl": "https://github.com/praveen2410-pk/jmeter-a2a-plugin/releases/download/v1.1.0/jmeter-a2a-plugin-1.1.0.jar"
       }
     }
+  },
+  {
+    "id": "io.github.svinoth1991-llm-stream-sampler",
+    "name": "LLM Stream Sampler: Ollama NDJSON and OpenAI SSE, TTFT/ITL in JTL",
+    "description": "Sampler for load testing streaming LLM chat APIs: <a href=\"https://ollama.com\">Ollama</a> native NDJSON (/api/chat, /api/generate) and <a href=\"https://platform.openai.com/docs/api-reference/chat/create\">OpenAI</a>-compatible SSE (/v1/chat/completions, /v1/completions; OpenAI, vLLM, LM Studio, Ollama /v1). Per request it measures time to first token, inter-token latency, generation time, input/output/total tokens per second, token counts and end-to-end time, and writes them as extra JTL columns of the same sample (no additional sample; Latency = TTFT). Includes HTML dashboard graphs for these metrics.",
+    "screenshotUrl": "https://raw.githubusercontent.com/svinoth1991/LLMStreamingSampler/main/Images/ollama_chat_request.png",
+    "helpUrl": "https://github.com/svinoth1991/LLMStreamingSampler",
+    "vendor": "svinoth1991",
+    "markerClass": "llmstream.jmeter.LlmStreamSampler",
+    "componentClasses": [
+      "llmstream.jmeter.LlmStreamSampler"
+    ],
+    "versions": {
+      "1.0.0": {
+        "changes": "First release",
+        "downloadUrl": "https://github.com/svinoth1991/LLMStreamingSampler/releases/download/v1.0.0/llm-stream-sampler-1.0.0.jar"
+      }
+    }
   }
 ]

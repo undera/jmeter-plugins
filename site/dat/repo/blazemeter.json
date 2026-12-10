@@ -834,7 +834,8 @@
     "installerClass": "com.blazemeter.jmeter.http2.Installer",
     "markerClass": "com.blazemeter.jmeter.http2.sampler.HTTP2Sampler",
     "componentClasses": [
-      "com.blazemeter.jmeter.http2.sampler.gui.HTTP2SamplerGui"
+      "com.blazemeter.jmeter.http2.sampler.gui.HTTP2SamplerGui",
+      "com.blazemeter.jmeter.http2.visualizers.waterfall.WaterfallViewerGui"
     ],
     "versions": {
       "1.0": {
@@ -1153,6 +1154,14 @@
       "3.2.1": {
         "changes": "Stability & reliability maintenance release focused on long, high-concurrency runs",
         "downloadUrl": "https://github.com/Blazemeter/jmeter-http-plugin/releases/download/v3.2.1/jmeter-bzm-http2-3.2.1.jar",
+        "libs": {},
+        "depends": [
+          "jmeter-http"
+        ]
+      },
+      "3.3.0": {
+        "changes": "New feature & scalability release introducing the Waterfall Viewer and a stable thread count in long runs that reach many hosts",
+        "downloadUrl": "https://github.com/Blazemeter/jmeter-http-plugin/releases/download/v3.3.0/jmeter-bzm-http2-3.3.0.jar",
         "libs": {},
         "depends": [
           "jmeter-http"

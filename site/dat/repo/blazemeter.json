@@ -1157,6 +1157,14 @@
         "depends": [
           "jmeter-http"
         ]
+      },
+      "3.3.0": {
+        "changes": "New feature & scalability release introducing the Waterfall Viewer and a stable thread count in long runs that reach many hosts",
+        "downloadUrl": "https://github.com/Blazemeter/jmeter-http-plugin/releases/download/v3.3.0/jmeter-bzm-http2-3.3.0.jar",
+        "libs": {},
+        "depends": [
+          "jmeter-http"
+        ]
       }
     }
   },

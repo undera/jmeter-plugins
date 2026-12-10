@@ -834,7 +834,8 @@
     "installerClass": "com.blazemeter.jmeter.http2.Installer",
     "markerClass": "com.blazemeter.jmeter.http2.sampler.HTTP2Sampler",
     "componentClasses": [
-      "com.blazemeter.jmeter.http2.sampler.gui.HTTP2SamplerGui"
+      "com.blazemeter.jmeter.http2.sampler.gui.HTTP2SamplerGui",
+      "com.blazemeter.jmeter.http2.visualizers.waterfall.WaterfallViewerGui"
     ],
     "versions": {
       "1.0": {

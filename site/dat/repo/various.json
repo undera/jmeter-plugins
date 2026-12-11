@@ -4150,7 +4150,7 @@
   {
     "id": "io.github.svinoth1991-llm-stream-sampler",
     "name": "LLM Stream Sampler (Ollama, OpenAI)",
-    "description": "Sampler for load testing streaming LLM chat APIs: <a href=\"https://ollama.com\">Ollama</a> native NDJSON (/api/chat, /api/generate) and <a href=\"https://platform.openai.com/docs/api-reference/chat/create\">OpenAI</a>-compatible SSE (/v1/chat/completions, /v1/completions; OpenAI, vLLM, LM Studio, Ollama /v1). Per request it measures time to first token, inter-token latency, generation time, input/output/total tokens per second, token counts and end-to-end time, and writes them as extra JTL columns of the same sample (no additional sample; Latency = TTFT). Includes HTML dashboard graphs for these metrics.",
+    "description": "Sampler for load testing streaming LLM chat APIs: <a href=\"https://ollama.com\">Ollama</a> native NDJSON (/api/chat, /api/generate), <a href=\"https://platform.openai.com/docs/api-reference/chat/create\">OpenAI</a>-compatible SSE (/v1/chat/completions, /v1/completions; OpenAI, vLLM, LM Studio, Ollama /v1), the <a href=\"https://platform.claude.com/docs/en/api/messages\">Anthropic Messages API</a> and the <a href=\"https://ai.google.dev/api/generate-content\">Gemini API</a> (streamGenerateContent). The provider is detected from the stream. Per request it measures time to first token, inter-token latency, generation time, input/output/total tokens per second, token counts and end-to-end time, and writes them as extra JTL columns of the same sample (no additional sample; Latency = TTFT). Includes HTML dashboard graphs for these metrics.",
     "screenshotUrl": "https://raw.githubusercontent.com/svinoth1991/LLMStreamingSampler/main/Images/ollama_chat_request.png",
     "helpUrl": "https://github.com/svinoth1991/LLMStreamingSampler",
     "vendor": "svinoth1991",
@@ -4162,6 +4162,10 @@
       "1.0.0": {
         "changes": "First release",
         "downloadUrl": "https://github.com/svinoth1991/LLMStreamingSampler/releases/download/v1.0.0/llm-stream-sampler-1.0.0.jar"
+      },
+      "1.1.0": {
+        "changes": "Anthropic Messages API and Gemini streamGenerateContent support, with the provider detected from the stream; x-goog-api-key and URL API keys masked in results; clear config_error for Gemini URLs without ?alt=sse",
+        "downloadUrl": "https://github.com/svinoth1991/LLMStreamingSampler/releases/download/v1.1.0/llm-stream-sampler-1.1.0.jar"
       }
     }
   }

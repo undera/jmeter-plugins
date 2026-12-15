@@ -4168,5 +4168,28 @@
         "downloadUrl": "https://github.com/svinoth1991/LLMStreamingSampler/releases/download/v1.1.0/llm-stream-sampler-1.1.0.jar"
       }
     }
+  },
+  {
+    "id": "paymos-crypto-payments",
+    "name": "Paymos Crypto Payments",
+    "description": "Official Apache JMeter 5.6+ plugin for load testing Paymos Merchant API v1 integrations and webhook receivers. Includes a host-locked HMAC-SHA256 API Auth PreProcessor (single canonical host https://api.paymos.io for both Production and Sandbox), an X-Webhook-Signature PreProcessor with dual-v1 secret rotation and timestamp offsets for replay-protection load tests, and a constant-time X-Webhook-Signature Assertion with automatic secret redaction. Zero third-party runtime dependencies.",
+    "screenshotUrl": "https://raw.githubusercontent.com/Paymos-labs/jmeter-paymos/main/docs/screenshot.png",
+    "helpUrl": "https://paymos.io/docs/testing",
+    "vendor": "Paymos Labs",
+    "markerClass": "io.paymos.jmeter.components.PaymosApiAuthPreProcessor",
+    "componentClasses": [
+      "io.paymos.jmeter.components.PaymosApiAuthPreProcessor",
+      "io.paymos.jmeter.components.PaymosApiAuthPreProcessorGui",
+      "io.paymos.jmeter.components.PaymosWebhookSignPreProcessor",
+      "io.paymos.jmeter.components.PaymosWebhookSignPreProcessorGui",
+      "io.paymos.jmeter.components.PaymosWebhookSignatureAssertion",
+      "io.paymos.jmeter.components.PaymosWebhookSignatureAssertionGui"
+    ],
+    "versions": {
+      "1.0.0": {
+        "changes": "Initial v1.0.0 release: Paymos Merchant API v1 HMAC-SHA256 PreProcessor, X-Webhook-Signature PreProcessor with dual-v1 secret rotation and replay offset, and constant-time X-Webhook-Signature Assertion. Requires Java 17+ and Apache JMeter 5.6+; zero bundled third-party runtime dependencies.",
+        "downloadUrl": "https://github.com/Paymos-labs/jmeter-paymos/releases/download/v1.0.0/jmeter-paymos-1.0.0.jar"
+      }
+    }
   }
 ]

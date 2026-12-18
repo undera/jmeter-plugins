@@ -185,24 +185,26 @@ public class OAuthGenerator {
         return scheme + "://" + authority + path;
     }
 
-    private void processQueryParameters(String decodedQuery) {
+    // Package-private and returning the parsed parameters so tests can verify
+    // query parsing without depending on the (time/nonce based) signature.
+    List<Parameter> processQueryParameters(String decodedQuery) {
         queryParameters = new ArrayList<Parameter>();
         if (decodedQuery == null) {
-            return;
+            return queryParameters;
         }
 
         for (String queryPart : decodedQuery.split("&")) {
-            if (queryPart.contains("=")) {
-                String[] split = queryPart.split("=");
-                if (split.length == 2) {
-                    queryParameters.add(new Parameter(split[0], split[1]));
-                } else {
-                    queryParameters.add(new Parameter(split[0], ""));
-                }
+            // Split on the first '=' only: values may themselves contain '='
+            // (e.g. base64 padding "token=abc==" or "filter=a=b"), and
+            // URI.getQuery() has already decoded any %3D to '='.
+            String[] split = queryPart.split("=", 2);
+            if (split.length == 2) {
+                queryParameters.add(new Parameter(split[0], split[1]));
             } else {
-                queryParameters.add(new Parameter(queryPart, ""));
+                queryParameters.add(new Parameter(split[0], ""));
             }
         }
+        return queryParameters;
     }
 
     private String getHeaderValue(String signature, String realm) {

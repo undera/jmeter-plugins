@@ -4103,7 +4103,7 @@
     "id": "jmeter-import-plugin",
     "name": "Postman, HAR & OpenAPI Importer",
     "description": "Import Postman collections, HAR files, and Swagger/OpenAPI (JSON/YAML) specs into Apache JMeter (.jmx) test plans directly from the Tools menu. Supports GraphQL, environments, host filtering, and offline conversion.",
-    "vendor": "praveen2410-pk",
+    "vendor": "Praveenkumar Mathiyazhagan",
     "screenshotUrl": "https://raw.githubusercontent.com/praveen2410-pk/jmeter-import-plugin/main/docs/samples/sc1.png",
     "helpUrl": "https://github.com/praveen2410-pk/jmeter-import-plugin/blob/main/README.md",
     "markerClass": "com.localtools.jmeter.importer.ImportCommand",
@@ -4145,7 +4145,7 @@
     "description": "Load and performance testing plugin for Generative AI, LLM, and Agentic AI systems using the Agent2Agent (A2A) protocol. Simulates an A2A AI Client with Agent Card discovery, SendMessage, conditional async GetTask polling, View Results Tree sub-results, and an A2A Workflow Listener across A2A v1.0, v0.3, JSON-RPC 2.0, and HTTP+JSON REST",
     "screenshotUrl": "https://raw.githubusercontent.com/praveen2410-pk/jmeter-a2a-plugin/main/sample/Code_Generated_Image.png",
     "helpUrl": "https://github.com/praveen2410-pk/jmeter-a2a-plugin",
-    "vendor": "praveen2410-pk",
+    "vendor": "Praveenkumar Mathiyazhagan",
     "markerClass": "com.a2a.jmeter.sampler.A2ASampler",
     "componentClasses": [
       "com.a2a.jmeter.sampler.A2ASampler",
@@ -4219,5 +4219,21 @@
         ]
       }
     }
+  },
+  {
+  "id": "studio-jmeter-toolkit",
+  "name": "Studio JMeter Toolkit — Correlation, Beautifier, Variables, Dynamic Pacing, SLA, Git support",
+  "description": "All-in-one productivity suite for Apache JMeter: JSON/XML/SQL/GraphQL/Groovy payload beautifier & syntax validator; one-click auto correlation & response extractor (JSONPath, Regex, XPath, Boundary) from View Results Tree with NeoLoad-style search/replace; variable auto-complete, parameterization (UDV, CSV, properties) & 7-tab Variable Inspector; Little's Law dynamic pacing calculator; Aggregate Report SLA highlighter & copy/edit table tool; sampler name aligner, transaction child prefixer & enhanced Ctrl+F search; transaction-aware Compare JMX & Visual Hierarchy/API Dependency Mapper; Remote System Manager; JMX-only Git backup (GitHub/Bitbucket/GitLab) & offline snapshots;toolbar Undo/Redo; Dark Liquid Glass theme & Tamil UI.",
+  "screenshotUrl": "https://raw.githubusercontent.com/praveen2410-pk/jmeter-studio-toolkit/master/sample/sample_Image/f17.png",
+  "helpUrl": "https://github.com/praveen2410-pk/jmeter-studio-toolkit#readme",
+  "vendor": "Praveenkumar Mathiyazhagan",
+  "markerClass": "com.studio.jmeter.StudioMenu",
+  "canUninstall": true,
+  "versions": {
+    "1.0.0": {
+      "changes": "Initial v1.0.0 release: Beautifier & Linter, Auto Correlation & Extractors, Variable Inspector & Parameterization, Sampler Aligner & TX Prefixing, Enhanced Ctrl+F Search, Aggregate Report SLA Highlighter & Copy/Edit Table, Dynamic Pacing (Little's Law), Compare JMX, Visual Mapper, Remote System Manager, Git & Offline JMX Backup, 5-Step Toolbar Undo/Redo, Dark Liquid Glass Theme, and Tamil Language.",
+      "downloadUrl": "https://github.com/praveen2410-pk/jmeter-studio-toolkit/releases/download/V1.0.0/studio-jmeter-plugin-1.0.0.jar"
+    }
   }
+}
 ]

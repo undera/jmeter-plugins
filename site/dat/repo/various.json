@@ -3077,7 +3077,7 @@
   {
     "id": "feather-wand-jmeter-ai-agent",
     "name": "Feather Wand - JMeter AI Agent",
-    "description": "Build, review and run Apache JMeter test plans with AI. Describe a user journey in plain English and Feather Wand creates the requests and assertions. Open Agent view and use Peek plan to review proposed changes alongside the live test tree. Run a smoke test and inspect the results in the same conversation.",
+    "description": "Build, review and run Apache JMeter test plans with AI. Describe a user journey in plain English and Feather Wand creates the requests and assertions.<ul><li><b>Agent view and Peek plan</b> show your conversation and live test tree side by side. Review proposed edits, run a smoke test and inspect the results.</li><li><b>Chat</b> answers questions about your open plan. Switch to Agent mode when you want to make changes.</li><li><b>Import</b> OpenAPI, Swagger or HAR files to create HTTP Request samplers.</li><li><b>Workload Designer and Preflight</b> help you model load and check for missing CSV files, heavy listeners and timer issues before a run.</li><li><b>Extract this</b> tests extractors against real responses. Extract values and parameterize requests offline.</li><li><b>Spend limits</b> let you track estimated AI costs per conversation, day or month.</li></ul>Try 25 free chat messages a month and one guided Agent demo without an API key. Connect a supported provider for ongoing Agent use. Requires Java 17 or later.",
     "screenshotUrl": "https://raw.githubusercontent.com/QAInsights/jmeter-ai/refs/heads/main/images/Feather-Wand-AI-Agent-JMeter.png",
     "helpUrl": "https://github.com/QAInsights/jmeter-ai",
     "vendor": "QAInsights.com",

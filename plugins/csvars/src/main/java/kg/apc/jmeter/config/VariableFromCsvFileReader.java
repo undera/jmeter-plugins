@@ -96,7 +96,12 @@ public class VariableFromCsvFileReader {
 				variables.put(prefix + lineValues[0], "");
 			    }
 			} else if (lineValues.length >= 2) {
-			    if (lineValues[1].startsWith("\"")) {
+			    // the value can contain the separator if it's quoted
+			    String value = line.substring(lineValues[0].length() + separator.length());
+			    int closingQuote = value.startsWith("\"") ? findClosingQuote(value, separator) : -1;
+			    if (closingQuote > 0) {
+				variables.put(prefix + lineValues[0], value.substring(1, closingQuote).replace("\"\"", "\""));
+			    } else if (lineValues[1].startsWith("\"")) {
 				// multi line value
 				multiLineVariable = lineValues[0];
 				multiLineValue.append(lineValues[1].substring(1)).append('\n');
@@ -111,5 +116,21 @@ public class VariableFromCsvFileReader {
 	    }
 	}
 	return variables;
+    }
+
+    /**
+     * Finds the quote that closes a quoted value, which is followed by the separator or by the end of the line.
+     *
+     * @return the index of the closing quote, or -1 if the value continues on the next line
+     */
+    private static int findClosingQuote(String value, String separator) {
+        for (int i = value.indexOf('"', 1); i > 0; i = value.indexOf('"', i + 1)) {
+            if (value.startsWith("\"\"", i)) {
+                i++; // escaped quote
+            } else if (i == value.length() - 1 || value.startsWith(separator, i + 1)) {
+                return i;
+            }
+        }
+        return -1;
     }
 }

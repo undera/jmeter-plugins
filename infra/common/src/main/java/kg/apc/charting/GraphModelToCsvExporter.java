@@ -72,6 +72,13 @@ public class GraphModelToCsvExporter {
         return ret;
     }
 
+    private String quoteLabel(String label) {
+        if (label.contains(csvSeparator) || label.contains("\"") || label.contains("\n") || label.contains("\r")) {
+            return '"' + label.replace("\"", "\"\"") + '"';
+        }
+        return label;
+    }
+
     public void writeCsvFile() throws IOException {
         //first, get all X values and rows names
         ConcurrentSkipListSet<Long> xValues = new ConcurrentSkipListSet<Long>();
@@ -96,7 +103,7 @@ public class GraphModelToCsvExporter {
 
         for (int i = 0; i < rawsName.size(); i++) {
             writer.write(csvSeparator);
-            writer.write(rawsName.get(i));
+            writer.write(quoteLabel(rawsName.get(i)));
         }
 
         writer.newLine();

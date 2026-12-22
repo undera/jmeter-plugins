@@ -2,9 +2,12 @@ package kg.apc.charting;
 
 import kg.apc.charting.rows.GraphRowAverages;
 import kg.apc.emulators.FilesTestTools;
+import org.apache.jmeter.save.CSVSaveService;
 import org.junit.*;
 
+import java.io.BufferedReader;
 import java.io.File;
+import java.io.FileReader;
 import java.util.Calendar;
 import java.util.concurrent.ConcurrentSkipListMap;
 
@@ -71,5 +74,28 @@ public class GraphModelToCsvExporterTest {
         boolean success = FilesTestTools.compareFiles(testFile, referenceFile);
         testFile.delete();
         Assert.assertTrue(success);
+    }
+
+    @Test
+    public void testWriteCsvFile_QuotedLabels() throws Exception {
+        long now = System.currentTimeMillis();
+        ConcurrentSkipListMap<String, AbstractGraphRow> model = new ConcurrentSkipListMap<>();
+        for (String label : new String[]{"Login", "Search, then \"buy\""}) {
+            GraphRowAverages row = new GraphRowAverages();
+            row.add(now, 10);
+            model.put(label, row);
+        }
+
+        File testFile = File.createTempFile("export", ".csv");
+        try {
+            new GraphModelToCsvExporter(model, testFile, ",", '.', new DateTimeRenderer(), -1).writeCsvFile();
+            try (BufferedReader reader = new BufferedReader(new FileReader(testFile))) {
+                String[] header = CSVSaveService.csvReadFile(reader, ',');
+                Assert.assertArrayEquals(new String[]{"Elapsed time", "Login", "Search, then \"buy\""}, header);
+                Assert.assertEquals(header.length, CSVSaveService.csvReadFile(reader, ',').length);
+            }
+        } finally {
+            testFile.delete();
+        }
     }
 }

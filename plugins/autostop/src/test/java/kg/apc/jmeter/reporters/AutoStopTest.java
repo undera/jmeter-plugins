@@ -57,6 +57,36 @@ public class AutoStopTest {
     }
 
     @Test
+    public void testPercentile_usesEverySample() {
+        AutoStop instance = getPercentileInstance();
+        instance.testStarted();
+        for (int n = 1; n <= 100; n++) {
+            instance.sampleOccurred(new SampleEvent(SampleResult.createTestSample(n * 10), ""));
+        }
+
+        assertEquals(100, instance.statCalc.getCount());
+        assertEquals(900, instance.statCalc.getPercentPoint(0.9f).intValue());
+    }
+
+    @Test
+    public void testPercentile_isResetForEachTest() {
+        AutoStop instance = getPercentileInstance();
+        instance.testStarted();
+        instance.sampleOccurred(new SampleEvent(SampleResult.createTestSample(60000), ""));
+
+        instance.testStarted();
+        assertEquals(0, instance.statCalc.getCount());
+    }
+
+    private AutoStop getPercentileInstance() {
+        AutoStop instance = new AutoStop();
+        instance.setPercentileValue("90");
+        instance.setPercentileResponseTime("5000");
+        instance.setPercentileResponseTimeSecs("10");
+        return instance;
+    }
+
+    @Test
     public void testSampleStarted() {
         System.out.println("sampleStarted");
         SampleEvent se = null;

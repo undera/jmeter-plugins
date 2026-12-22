@@ -8,7 +8,6 @@ import org.apache.jmeter.reporters.AbstractListenerElement;
 import org.apache.jmeter.samplers.Remoteable;
 import org.apache.jmeter.samplers.SampleEvent;
 import org.apache.jmeter.samplers.SampleListener;
-import org.apache.jmeter.samplers.SampleResult;
 import org.apache.jmeter.testelement.TestStateListener;
 import org.apache.jmeter.threads.JMeterContext;
 import org.apache.jmeter.threads.JMeterContextService;
@@ -61,6 +60,7 @@ public class AutoStop
     private GraphPanelChartAverageElement avgRespTime = new GraphPanelChartAverageElement();
     private GraphPanelChartAverageElement avgRespLatency = new GraphPanelChartAverageElement();
     private GraphPanelChartAverageElement errorRate = new GraphPanelChartAverageElement();
+    private final Object statCalcLock = new Object();
     SamplingStatCalculator statCalc = new SamplingStatCalculator();
     private long respTimeExceededStart = 0;
     private long errRateExceededStart = 0;
@@ -104,6 +104,12 @@ public class AutoStop
     @Override
     public void sampleOccurred(SampleEvent se) {
         long sec = System.currentTimeMillis() / 1000;
+
+        if (testValuePercentileRespTime > 0) {
+            synchronized (statCalcLock) {
+                statCalc.addSample(se.getResult());
+            }
+        }
 
         if (testValueRelPercentileValue > 0 && testValueRelWindowSecs > 0 && testValueRelThresholdPct > 0) {
             synchronized (relWindowLock) {
@@ -159,8 +165,6 @@ public class AutoStop
             }
 
             if(testValuePercentileRespTime > 0) {
-                SampleResult sr = se.getResult();
-                statCalc.addSample(sr);
                 // log.debug(testPercentileValue+"Percentile Response >"+testValuePercentileRespTime+"until"+testValuePercentileRespTimeSec+"currentValue"+percentileResponseTime);
                 // log.debug(testActualValue+">>"+testExpectedValue+">>"+skipIter+">>"+testValueCustomSec);
                 if(percentileResponseTime > testValuePercentileRespTime) {
@@ -212,7 +216,9 @@ public class AutoStop
             avgRespTime = new GraphPanelChartAverageElement();
             avgRespLatency = new GraphPanelChartAverageElement();
             errorRate = new GraphPanelChartAverageElement();
-            percentileResponseTime = statCalc.getPercentPoint(testPercentileValue).intValue();
+            synchronized (statCalcLock) {
+                percentileResponseTime = statCalc.getPercentPoint(testPercentileValue).intValue();
+            }
         }
 
         avgRespTime.add(se.getResult().getTime());
@@ -242,6 +248,11 @@ public class AutoStop
         respLatencyExceededStart = 0;
         percentileRespTimeExceededStart = 0;
         customValidationExceededStart = 0;
+
+        synchronized (statCalcLock) {
+            statCalc = new SamplingStatCalculator();
+        }
+        percentileResponseTime = 0;
 
         //init test values
         testValueError = getErrorRateAsFloat();

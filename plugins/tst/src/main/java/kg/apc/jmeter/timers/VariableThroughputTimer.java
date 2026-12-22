@@ -301,7 +301,10 @@ public class VariableThroughputTimer
             int to = Integer.parseInt(parts[2].trim());
             int inc = Integer.parseInt(parts[3].trim()) * (from > to ? -1 : 1);
             log.debug("step from {} to {} with step {}", from, to, inc);
-            for (int n = from; (inc > 0 ? n <= to : n > to); n += inc) {
+            if (inc == 0) {
+                throw new IllegalArgumentException("Step height must not be 0: " + chunk);
+            }
+            for (int n = from; (inc > 0 ? n <= to : n >= to); n += inc) {
                 Integer[] row = new Integer[3];
                 row[FROM_FIELD_NO] = n;
                 row[TO_FIELD_NO] = n;

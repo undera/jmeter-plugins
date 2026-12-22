@@ -2,6 +2,7 @@ package kg.apc.jmeter.config;
 
 import java.io.BufferedReader;
 import java.io.StringReader;
+import java.util.HashMap;
 import java.util.Map;
 
 import org.junit.After;
@@ -151,6 +152,34 @@ public class VariableFromCsvFileReaderTest {
         assertEquals("incorrect value for var0", "line1\nline2\nline3", variables.get("var0"));
         assertEquals("incorrect value for var1", "val1", variables.get("var1"));
         assertEquals("incorrect value for var2", "lineA\nlineB\nlineC\nlineD\nlineE", variables.get("var2"));
+    }
+
+    /**
+     * Tests getDataAsMap() with quoted values that start and end on the same line.
+     */
+    @Test
+    public void testQuotedValueOnOneLine() {
+        String csvData = "plain,val0\n"
+                + "quoted,\"val1\"\n"
+                + "separator,\"Hello, world\"\n"
+                + "escaped,\"say \"\"hi\"\"\"\n"
+                + "empty,\"\"\n"
+                + "extra,\"val2\",ignored\n"
+                + "multi,\"line1\nline2\"\n"
+                + "last,val3";
+        BufferedReader input = new BufferedReader(new StringReader(csvData));
+        VariableFromCsvFileReader instance = new VariableFromCsvFileReader(input);
+
+        Map<String, String> expected = new HashMap<>();
+        expected.put("plain", "val0");
+        expected.put("quoted", "val1");
+        expected.put("separator", "Hello, world");
+        expected.put("escaped", "say \"hi\"");
+        expected.put("empty", "");
+        expected.put("extra", "val2");
+        expected.put("multi", "line1\nline2");
+        expected.put("last", "val3");
+        assertEquals(expected, instance.getDataAsMap("", ","));
     }
 
     /**

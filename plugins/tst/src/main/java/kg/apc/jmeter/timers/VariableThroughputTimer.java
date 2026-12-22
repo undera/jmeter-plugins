@@ -175,6 +175,10 @@ public class VariableThroughputTimer
         if (log.isDebugEnabled()) {
             log.debug("Calculating {} {} {}", millisSinceLastSecond, cntSent * msecPerReq, cntSent);
         }
+        if (rps <= 0) {
+            // nothing to send in this second, wait for the next one
+            return (int) (1000 - millisSinceLastSecond);
+        }
         if (millisSinceLastSecond < (cntSent * msecPerReq)) {
             // TODO : Explain this for other maintainers
             // cntDelayed + 1 : Current threads waiting + this thread

@@ -6,6 +6,8 @@ import kg.apc.jmeter.JMeterPluginsUtils;
 import kg.apc.emulators.TestJMeterUtils;
 import org.apache.jmeter.testelement.property.CollectionProperty;
 import org.apache.jmeter.testelement.property.JMeterProperty;
+import org.apache.jmeter.threads.JMeterContextService;
+import org.apache.jmeter.threads.ThreadGroup;
 import org.apache.jmeter.util.JMeterUtils;
 import org.junit.After;
 import org.junit.AfterClass;
@@ -162,6 +164,35 @@ public class VariableThroughputTimerTest {
                 }
             }
         }
+    }
+
+    private static PowerTableModel stepDownToZero() {
+        PowerTableModel model = new PowerTableModel(VariableThroughputTimer.columnIdentifiers, VariableThroughputTimer.columnClasses);
+        model.addRow(new Integer[]{2, 2, 1});
+        model.addRow(new Integer[]{0, 0, 2});
+        return model;
+    }
+
+    @Test(timeout = 20000)
+    public void testDelay_stepDownToZero() {
+        // the timeout runs this test in its own thread, with an empty JMeter context
+        JMeterContextService.getContext().setThreadGroup(new ThreadGroup());
+        VariableThroughputTimer instance = new VariableThroughputTimerEmul();
+        instance.setName("TEST");
+        instance.setData(JMeterPluginsUtils.tableModelRowsToCollectionProperty(stepDownToZero(), instance.getDataProperty()));
+
+        int samplesAtZero = 0;
+        try {
+            while (true) {
+                instance.delay();
+                if ("0.0".equals(JMeterUtils.getProperty("TEST_rps"))) {
+                    samplesAtZero++;
+                }
+            }
+        } catch (RuntimeException ex) {
+            assertEquals("Immediate stop", ex.getMessage());
+        }
+        assertEquals(0, samplesAtZero);
     }
 
     /**

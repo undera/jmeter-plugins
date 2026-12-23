@@ -5,6 +5,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
 import zipfile
 # from distutils.version import StrictVersion
 from packaging.version import parse as StrictVersion
@@ -63,11 +64,24 @@ def zip_dir(path, ziph):
             ziph.write(os.path.join(root, fname), os.path.join(root[len(path):], fname))
 
 
+def get_with_retries(url, attempts=4):
+    for attempt in range(1, attempts + 1):
+        try:
+            resp = requests.get(url, timeout=60)
+            resp.raise_for_status()
+            return resp
+        except requests.RequestException as exc:
+            if attempt == attempts:
+                raise
+            delay = 5 * 2 ** (attempt - 1)
+            logging.warning("Attempt %d of %d failed, next one in %ds: %s", attempt, attempts, delay, exc)
+            time.sleep(delay)
+
+
 def download_into_dir(dirname, url, dest_subpath):
     logging.info("Downloading: %s", url)
     logging.debug("Dest dir: %s / subpath: %s", dirname, dest_subpath)
-    resp = requests.get(url)
-    assert resp.status_code == 200
+    resp = get_with_retries(url)
     if 'content-disposition' in resp.headers:
         # handle optional quotes around filename:
         remote_filename = re.sub('.*filename=(")?(?P<filename>.+)(?(1)"|$).*', "\g<filename>",

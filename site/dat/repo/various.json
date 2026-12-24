@@ -3960,6 +3960,12 @@
     "screenshotUrl": "https://raw.githubusercontent.com/altansayan/mock-jutsu-jmeter/main/assets/function-helper-preview.png",
     "vendor": "ASA Intelligence - Altan Sezer Ayan",
     "versions": {
+      "1.2.0": {
+        "changes": "All 390 types checked against the published standards (card ranges, IBAN, NPI, UPS, FedEx and more); masking also covers bank documents, wallets and policy numbers. Check your test plans: invalid input returns MOCKJUTSU_INVALID with the reason instead of silently using a default, and ranges use two dots (balance:100..5000).",
+        "downloadUrl": "https://github.com/altansayan/mock-jutsu-jmeter/releases/download/v1.2.0/mock-jutsu-jmeter-1.2.0.jar",
+        "libs": {},
+        "depends": []
+      },
       "1.1.2": {
         "changes": "Backward compatibility: compiled against JMeter 5.5 (supports JMeter 5.5, 5.6, 5.6.1, 5.6.2, 5.6.3). All 4205 tests pass across all supported versions.",
         "downloadUrl": "https://github.com/altansayan/mock-jutsu-jmeter/releases/download/v1.1.2/mock-jutsu-jmeter-1.1.2.jar",

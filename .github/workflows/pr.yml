@@ -22,13 +22,13 @@ jobs:
       id: filter
       run: |
         if [ "${{ github.event_name }}" = "pull_request" ]; then
-          BASE=${{ github.event.pull_request.base.sha }}
-          HEAD=${{ github.event.pull_request.head.sha }}
+          # HEAD is the merge commit, its first parent is the current base branch.
+          # The base SHA from the event can be older than that and missing from the shallow clone.
+          BASE=HEAD^1
         else
           BASE=${{ github.event.before }}
-          HEAD=${{ github.sha }}
         fi
-        CHANGED=$(git diff --name-only "$BASE" "$HEAD" -- . ':!site/' ':!examples/' | head -1)
+        CHANGED=$(git diff --name-only "$BASE" HEAD -- . ':!site/' ':!examples/')
         if [ -n "$CHANGED" ]; then
           echo "run=true" >> "$GITHUB_OUTPUT"
         else

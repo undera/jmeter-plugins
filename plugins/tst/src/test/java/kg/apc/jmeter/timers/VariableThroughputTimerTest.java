@@ -6,6 +6,8 @@ import kg.apc.jmeter.JMeterPluginsUtils;
 import kg.apc.emulators.TestJMeterUtils;
 import org.apache.jmeter.testelement.property.CollectionProperty;
 import org.apache.jmeter.testelement.property.JMeterProperty;
+import org.apache.jmeter.threads.JMeterContextService;
+import org.apache.jmeter.threads.ThreadGroup;
 import org.apache.jmeter.util.JMeterUtils;
 import org.junit.After;
 import org.junit.AfterClass;
@@ -87,6 +89,32 @@ public class VariableThroughputTimerTest {
         assertEquals("[[10, 10, 10], [10, 100, 60], [5, 5, 3600], [10, 10, 3600], [15, 15, 3600], [20, 20, 3600], [25, 25, 3600]]", result.toString());
     }
 
+    @Test
+    public void testDelay_PropStepDown() {
+        assertEquals("[[25, 25, 60], [20, 20, 60], [15, 15, 60], [10, 10, 60], [5, 5, 60]]", parseLoadProfile("step(25,5,5,1m)"));
+        // the last level is not reached exactly
+        assertEquals("[[25, 25, 60], [15, 15, 60]]", parseLoadProfile("step(25,10,10,1m)"));
+        assertEquals("[[10, 10, 60]]", parseLoadProfile("step(10,10,5,1m)"));
+    }
+
+    @Test(timeout = 10000)
+    public void testDelay_PropStepZero() {
+        assertEquals("[[7, 7, 60]]", parseLoadProfile("step(10,10,0,1m) const(7,1m)"));
+    }
+
+    private static String parseLoadProfile(String load) {
+        String instanceName = "TestInstance";
+        String property = instanceName + "." + VariableThroughputTimer.DATA_PROPERTY_POSTFIX;
+        JMeterUtils.setProperty(property, load);
+        try {
+            VariableThroughputTimer instance = new VariableThroughputTimer();
+            instance.setName(instanceName);
+            return instance.getData().toString();
+        } finally {
+            JMeterUtils.setProperty(property, "");
+        }
+    }
+
 
     @Test
     public void testDelay_DefaultPropOnUnnamedInstance(){
@@ -136,6 +164,35 @@ public class VariableThroughputTimerTest {
                 }
             }
         }
+    }
+
+    private static PowerTableModel stepDownToZero() {
+        PowerTableModel model = new PowerTableModel(VariableThroughputTimer.columnIdentifiers, VariableThroughputTimer.columnClasses);
+        model.addRow(new Integer[]{2, 2, 1});
+        model.addRow(new Integer[]{0, 0, 2});
+        return model;
+    }
+
+    @Test(timeout = 20000)
+    public void testDelay_stepDownToZero() {
+        // the timeout runs this test in its own thread, with an empty JMeter context
+        JMeterContextService.getContext().setThreadGroup(new ThreadGroup());
+        VariableThroughputTimer instance = new VariableThroughputTimerEmul();
+        instance.setName("TEST");
+        instance.setData(JMeterPluginsUtils.tableModelRowsToCollectionProperty(stepDownToZero(), instance.getDataProperty()));
+
+        int samplesAtZero = 0;
+        try {
+            while (true) {
+                instance.delay();
+                if ("0.0".equals(JMeterUtils.getProperty("TEST_rps"))) {
+                    samplesAtZero++;
+                }
+            }
+        } catch (RuntimeException ex) {
+            assertEquals("Immediate stop", ex.getMessage());
+        }
+        assertEquals(0, samplesAtZero);
     }
 
     /**

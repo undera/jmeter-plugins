@@ -27,6 +27,7 @@ import org.junit.Test;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.Locale;
 
 import static org.junit.Assert.*;
 
@@ -303,6 +304,17 @@ public class JSONPathExtractorTest {
         JMeterVariables vars = context.getVariables();
         assertNotEquals("NOTFOUND", vars.get("var"));
         assertEquals("{value=1}", vars.get("var"));
+    }
+
+    @Test
+    public void testDecimalsDoNotDependOnLocale() {
+        Locale defaultLocale = Locale.getDefault();
+        Locale.setDefault(Locale.GERMANY);
+        try {
+            assertEquals("19.95", JSONPathExtractor.createDecimalFormatter().format(19.95));
+        } finally {
+            Locale.setDefault(defaultLocale);
+        }
     }
 
     @Test

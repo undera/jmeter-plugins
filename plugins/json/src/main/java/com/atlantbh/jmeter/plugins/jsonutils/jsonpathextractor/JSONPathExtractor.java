@@ -23,6 +23,8 @@ import org.slf4j.LoggerFactory;
 import org.slf4j.Logger;
 
 import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
+import java.util.Locale;
 import java.util.Map;
 
 /**
@@ -47,14 +49,18 @@ public class JSONPathExtractor extends AbstractTestElement implements PostProces
     public static final String SUBJECT_BODY = "BODY";
     public static final String SUBJECT_VARIABLE = "VAR";
 
-    public static final DecimalFormat decimalFormatter = new DecimalFormat("#.#");
-    static {
-        decimalFormatter.setMaximumFractionDigits(340); // java.text.DecimalFormat.DOUBLE_FRACTION_DIGITS == 340
-        decimalFormatter.setMinimumFractionDigits(1);
-    }
+    public static final DecimalFormat decimalFormatter = createDecimalFormatter();
 
     public JSONPathExtractor() {
         super();
+    }
+
+    static DecimalFormat createDecimalFormatter() {
+        // The same as in JSON, whatever the locale of the machine is
+        DecimalFormat formatter = new DecimalFormat("#.#", DecimalFormatSymbols.getInstance(Locale.ROOT));
+        formatter.setMaximumFractionDigits(340); // java.text.DecimalFormat.DOUBLE_FRACTION_DIGITS == 340
+        formatter.setMinimumFractionDigits(1);
+        return formatter;
     }
 
     public void setInputFormat(String inputFormat) {

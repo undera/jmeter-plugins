@@ -89,4 +89,35 @@ public class JSONFormatterTest {
         threadContext.setPreviousResult(res);
         instance.process();
     }
+
+    private String format(String json) {
+        JSONFormatter instance = new JSONFormatter();
+        SampleResult res = new SampleResult();
+        res.setResponseData(json, "UTF8");
+        JMeterContextService.getContext().setPreviousResult(res);
+        instance.process();
+        return res.getResponseDataAsString();
+    }
+
+    @Test
+    public void testProcess_keepsValues() {
+        Assert.assertEquals("[\n    51.5073509,\n    123456789012.5,\n    1.10,\n    1E5\n]",
+                format("[51.5073509,123456789012.5,1.10,1E5]"));
+        Assert.assertEquals("[\n    null,\n    \"null\",\n    \"</b>\"\n]",
+                format("[null,\"null\",\"</b>\"]"));
+    }
+
+    @Test
+    public void testProcess_nested() {
+        String formatted = "{\n    \"a\": {\"b\": [\n        1,\n        {}\n    ]},\n    \"c, \\\"d\\\": {\": []\n}";
+        Assert.assertEquals(formatted, format("{\"a\":{\"b\":[1,{ }]} , \"c, \\\"d\\\": {\" :\n[]}"));
+        Assert.assertEquals(formatted, format(formatted));
+    }
+
+    @Test
+    public void testProcess_invalidIsUnchanged() {
+        for (String json : new String[]{"{\"a\":1", "[1 2]", "{\"a\"=1;\"b\":2}", ""}) {
+            Assert.assertEquals(json, format(json));
+        }
+    }
 }

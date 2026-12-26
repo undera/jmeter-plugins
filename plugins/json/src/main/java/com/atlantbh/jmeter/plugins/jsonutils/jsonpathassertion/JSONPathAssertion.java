@@ -109,9 +109,7 @@ public class JSONPathAssertion extends AbstractTestElement implements Serializab
                     return;
                 }
             } else {
-                if (isExpectNull() && value == null) {
-                    return;
-                } else if (isEquals(value)) {
+                if (isExpectNull() ? value == null : isEquals(value)) {
                     return;
                 }
             }
@@ -131,14 +129,16 @@ public class JSONPathAssertion extends AbstractTestElement implements Serializab
     }
 
     private boolean arrayMatched(JSONArray value) {
+        if (isExpectNull()) {
+            return value.contains(null);
+        }
+
         if (value.isEmpty() && getExpectedValue().equals("[]")) {
             return true;
         }
 
         for (Object subj : value.toArray()) {
-            if (isExpectNull() && subj == null) {
-                return true;
-            } else if (isEquals(subj)) {
+            if (isEquals(subj)) {
                 return true;
             }
         }

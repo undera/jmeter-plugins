@@ -214,6 +214,36 @@ public class JSONPathAssertionTest {
         assertTrue(result.isFailure());
     }
 
+    private AssertionResult assertNull(String json, String path, String expectedValue) {
+        SampleResult samplerResult = new SampleResult();
+        samplerResult.setResponseData(json, "UTF-8");
+
+        JSONPathAssertion instance = new JSONPathAssertion();
+        instance.setJsonPath(path);
+        instance.setExpectedValue(expectedValue);
+        instance.setExpectNull(true);
+        instance.setJsonValidationBool(true);
+        return instance.getResult(samplerResult);
+    }
+
+    @Test
+    public void testGetResult_null_empty_string() {
+        AssertionResult result = assertNull("{\"myval\": \"\"}", "$.myval", "");
+        assertTrue(result.isFailure());
+        assertEquals("Value expected to be null, but found ''", result.getFailureMessage());
+        assertTrue(assertNull("{\"myval\": [\"\", 1]}", "$.myval[*]", "").isFailure());
+    }
+
+    @Test
+    public void testGetResult_null_ignores_expected_value() {
+        // the GUI disables the field but keeps its text when "Expect null" is checked
+        assertTrue(assertNull("{\"myval\": 123}", "$.myval", "123").isFailure());
+        assertTrue(assertNull("{\"myval\": [1, 123]}", "$.myval[*]", "123").isFailure());
+        assertTrue(assertNull("{\"myval\": []}", "$.myval", "[]").isFailure());
+        assertFalse(assertNull("{\"myval\": null}", "$.myval", "123").isFailure());
+        assertFalse(assertNull("{\"myval\": [1, null]}", "$.myval[*]", "123").isFailure());
+    }
+
     @Test
     public void testGetResult_null_novalidate() {
         System.out.println("getResult null novalidate");

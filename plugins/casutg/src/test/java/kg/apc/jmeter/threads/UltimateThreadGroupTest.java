@@ -76,6 +76,35 @@ public class UltimateThreadGroupTest {
     }
 
     @Test
+    public void testScheduleThread_rowsWithoutThreads() {
+        String[] schedules = {
+            "spawn(0,0s,1s,10s,1s) spawn(2,100s,1s,60s,1s)",
+            "spawn(0,0s,1s,10s,1s) spawn(0,20s,1s,10s,1s) spawn(2,100s,1s,60s,1s)",
+            "spawn(1,100s,1s,60s,1s) spawn(0,0s,1s,10s,1s) spawn(1,100s,1s,60s,1s)",
+            "spawn(2,100s,1s,60s,1s) spawn(0,0s,1s,10s,1s)",
+        };
+        HashTree hashtree = new HashTree();
+        hashtree.add(new LoopController());
+
+        try {
+            for (String schedule : schedules) {
+                JMeterUtils.setProperty(UltimateThreadGroup.EXTERNAL_DATA_PROPERTY, schedule);
+                instance.testStarted();
+                assertEquals(schedule, 2, instance.getNumThreads());
+
+                for (int n = 0; n < 2; n++) {
+                    JMeterThread thread = new JMeterThread(hashtree, null, null);
+                    instance.scheduleThread(thread, 0);
+                    assertTrue(schedule + ": thread " + n + " starts at " + thread.getStartTime(), thread.getStartTime() >= 100000);
+                    assertTrue(schedule + ": thread " + n + " ends at " + thread.getEndTime(), thread.getEndTime() >= 161000);
+                }
+            }
+        } finally {
+            JMeterUtils.setProperty(UltimateThreadGroup.EXTERNAL_DATA_PROPERTY, "");
+        }
+    }
+
+    @Test
     public void testSchedule_Prop() {
         System.out.println("schedule from property");
         String threadsSchedule = "spawn(1,1s,1s,1s,1m) spawn(2,1s,3s,1s,2h)";

@@ -42,7 +42,8 @@ public class UltimateThreadGroup
     @Override
     protected void scheduleThread(JMeterThread thread, long tgStartTime) {
         log.debug("Scheduling thread: " + thread.getThreadName());
-        if (threadsToSchedule < 1) {
+        // a loop, because rows can have 0 threads
+        while (threadsToSchedule < 1) {
             if (!scheduleIT.hasNext()) {
                 throw new RuntimeException("Not enough schedule records for thread #" + thread.getThreadName());
             }

@@ -3486,6 +3486,14 @@
           "jmeter-core",
           "jmeter-components"
         ]
+      },
+      "4.1.1": {
+        "changes": "NEW: Find anything in Plan Peek, Ricker visuals, and minor enhancements. Telemetry enabled by default (opt out via jmeter.ai.telemetry.enabled=false or FEATHER_WAND_TELEMETRY=0).",
+        "downloadUrl": "https://github.com/QAInsights/jmeter-ai/releases/download/v4.1.1/jmeter-agent-4.1.1.jar",
+        "depends": [
+          "jmeter-core",
+          "jmeter-components"
+        ]
       }
     }
   },

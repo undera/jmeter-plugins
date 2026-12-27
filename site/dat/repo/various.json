@@ -4273,5 +4273,27 @@
         "downloadUrl": "https://github.com/praveen2410-pk/jmeter-studio-toolkit/releases/download/v1.0.0/studio-jmeter-plugin-1.0.0.jar"
       }
     }
+  },
+  {
+    "id": "bharathbk-jmeter-mcp",
+    "name": "JMeter MCP",
+    "description": "Connect an external MCP-compatible AI assistant to the native Apache JMeter GUI for reviewed test-plan authoring, correlation, parameterization, test execution and results analysis. Local endpoint starts only on explicit toolbar action. Requires Apache JMeter 5.6.3 and Java 21. Distinct native companion with revision-bound operations, differential correlation, managed data/worker staging and report/trace analysis; no embedded model chat. Includes an MIT-licensed Feather Wand-derived private backend, isolated from the original plugin.",
+    "screenshotUrl": "https://raw.githubusercontent.com/bharathbk07/jmeter-mcp/v0.15.0/docs/media/v0.14/native-marketplace-coexistence.png",
+    "helpUrl": "https://github.com/bharathbk07/jmeter-mcp/blob/v0.15.0/marketplace/INSTALL.md",
+    "vendor": "Bharath bK",
+    "markerClass": "io.github.bharathbk07.jmetermcp.gui.McpMenuCreator",
+    "componentClasses": [
+      "io.github.bharathbk07.jmetermcp.gui.McpMenuCreator"
+    ],
+    "versions": {
+      "0.15.0": {
+        "downloadUrl": "https://github.com/bharathbk07/jmeter-mcp/releases/download/v0.15.0/jmeter-mcp-0.15.0.jar",
+        "changes": "Independent single-JAR GUI plugin: manual start/stop, local session pairing, 60 tools, native approvals and privately isolated backend.",
+        "depends": [
+          "jmeter-core",
+          "jmeter-components"
+        ]
+      }
+    }
   }
 ]

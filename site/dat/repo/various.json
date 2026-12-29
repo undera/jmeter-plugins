@@ -4281,5 +4281,20 @@
         "downloadUrl": "https://github.com/praveen2410-pk/jmeter-studio-toolkit/releases/download/v1.0.0/studio-jmeter-plugin-1.0.0.jar"
       }
     }
+  },
+  {
+    "id": "api-capture-listener",
+    "name": "Jmeter API Capture Listener",
+    "description": "JMeter listener designed to give performance testers real-time application insight during browser UI testing via CDP.",
+    "screenshotUrl": "https://raw.githubusercontent.com/dhiyanes-waran/Jmeter-API-Capture-Listener-plugin/main/Plugin_Evi.png",
+    "helpUrl": "https://github.com/dhiyanes-waran/Jmeter-API-Capture-Listener-plugin",
+    "vendor": "Dhiyaneswaran T",
+    "markerClass": "com.company.jmeter.apicapture.ApiCaptureListenerGui",
+    "versions": {
+      "1.0.0": {
+        "downloadUrl": "https://github.com/dhiyanes-waran/Jmeter-API-Capture-Listener-plugin/releases/download/V1.0/jmeter-api-capture-plugin-1.0.0.jar",
+        "libs": {}
+      }
+    }
   }
 ]

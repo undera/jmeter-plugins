@@ -30,3 +30,9 @@ For the full list of descriptor fields and a complete example, see
 
 Contributing plugin *code* to this project (rather than listing your own) is covered by the
 [Developers Guidelines](/wiki/DeveloperGuide/).
+
+## Add a badge to your README
+
+Once your plugin is listed, [copy a JMeter Plugins Manager badge](https://github.com/undera/jmeter-plugins/tree/master/site/img/badges#readme)
+to link readers to the installation instructions. Choose Markdown for a fixed light or dark
+badge, or HTML to follow the reader's color scheme.

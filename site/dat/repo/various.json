@@ -4280,9 +4280,9 @@
         "changes": "Initial v1.0.0 release with all core Studio JMeter Toolkit features.",
         "downloadUrl": "https://github.com/praveen2410-pk/jmeter-studio-toolkit/releases/download/v1.0.0/studio-jmeter-plugin-1.0.0.jar"
       },
-      "1.1.0": {
-        "changes": "Added Custom Aggregate Report Columns and Large Payload progress bar. Improved Compare JMX, Undo/Redo, correlation fixes, and removed variable auto-suggest popup.",
-        "downloadUrl": "https://github.com/praveen2410-pk/jmeter-studio-toolkit/releases/download/v1.1.0/studio-jmeter-plugin-1.1.0.jar"
+      "1.1.1": {
+        "changes": "Added Custom Aggregate Report Columns and Large Payload progress bar. Improved Compare JMX, Undo/Redo (in-memory default without modifying user.properties, preserves expanded tree), correlation fixes, and removed variable auto-suggest popup.",
+        "downloadUrl": "https://github.com/praveen2410-pk/jmeter-studio-toolkit/releases/download/v1.1.1/studio-jmeter-plugin-1.1.1.jar"
       }
     }
   },

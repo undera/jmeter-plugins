@@ -4,7 +4,9 @@ import java.io.BufferedReader;
 import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import org.slf4j.LoggerFactory;
 import org.apache.jorphan.util.JOrphanUtils;
@@ -70,49 +72,60 @@ public class VariableFromCsvFileReader {
 
 	Map<String, String> variables = new HashMap<>();
 	if (input != null) {
+	    List<String> lines = new ArrayList<>();
 	    try {
 		String line;
-		int lineNum = 0;
-		StringBuilder multiLineValue = new StringBuilder();
-		String multiLineVariable = null;
 		while ((line = input.readLine()) != null) {
-		    if (++lineNum > skipLines) {
-			if (line.startsWith("#")) {
-			    continue;
-			}
-			String[] lineValues = JOrphanUtils.split(line, separator, false);
-
-			if (lineValues.length == 1) {
-			    if (multiLineValue.length() > 0 && lineValues[0].endsWith("\"")) {
-				multiLineValue.append(lineValues[0].substring(0, lineValues[0].length() - 1));
-				variables.put(prefix + multiLineVariable, multiLineValue.toString());
-				// reset memory
-				multiLineValue.setLength(0);
-				multiLineVariable = null;
-			    } else if (multiLineValue.length() > 0) {
-				multiLineValue.append(lineValues[0]).append('\n');
-			    } else {
-				log.warn("Less than 2 columns at line: " + line);
-				variables.put(prefix + lineValues[0], "");
-			    }
-			} else if (lineValues.length >= 2) {
-			    // the value can contain the separator if it's quoted
-			    String value = line.substring(lineValues[0].length() + separator.length());
-			    int closingQuote = value.startsWith("\"") ? findClosingQuote(value, separator) : -1;
-			    if (closingQuote > 0) {
-				variables.put(prefix + lineValues[0], value.substring(1, closingQuote).replace("\"\"", "\""));
-			    } else if (lineValues[1].startsWith("\"")) {
-				// multi line value
-				multiLineVariable = lineValues[0];
-				multiLineValue.append(lineValues[1].substring(1)).append('\n');
-			    } else {
-				variables.put(prefix + lineValues[0], lineValues[1]);
-			    }
-			}
-		    }
+		    lines.add(line);
 		}
 	    } catch (IOException ex) {
 		log.error("Error while reading: " + ex.getMessage());
+	    }
+	    int searchLimit = lines.size();
+	    for (int i = 0; i < lines.size(); i++) {
+		if (i >= skipLines) {
+		    String line = lines.get(i);
+		    if (!line.startsWith("#")) {
+			String[] lineValues = JOrphanUtils.split(line, separator, false);
+
+			if (lineValues.length == 1) {
+			    log.warn("Less than 2 columns at line: " + line);
+			    variables.put(prefix + lineValues[0], "");
+			} else if (lineValues.length >= 2) {
+			    // the value can contain the separator if it's quoted
+			    String value = line.substring(lineValues[0].length() + separator.length());
+			    if (!value.startsWith("\"")) {
+				variables.put(prefix + lineValues[0], lineValues[1]);
+				continue;
+			    }
+			    int closingQuote = findClosingQuote(value, separator, 1);
+			    if (closingQuote >= 0) {
+				value = value.substring(1, closingQuote);
+			    } else {
+				StringBuilder quoted = new StringBuilder(value.substring(1));
+				for (int next = i + 1; next < searchLimit; next++) {
+				    String continuation = lines.get(next);
+				    closingQuote = findClosingQuote(continuation, separator, 0);
+				    quoted.append('\n');
+				    if (closingQuote >= 0) {
+					quoted.append(continuation, 0, closingQuote);
+					i = next;
+					break;
+				    }
+				    quoted.append(continuation);
+				}
+				if (closingQuote < 0) {
+				    // No later line can close a multiline value.
+				    searchLimit = i;
+				    log.warn("Unclosed quoted value at line {}", i + 1);
+				    continue;
+				}
+				value = quoted.toString();
+			    }
+			    variables.put(prefix + lineValues[0], value.replace("\"\"", "\""));
+			}
+		    }
+		}
 	    }
 	}
 	return variables;
@@ -123,8 +136,8 @@ public class VariableFromCsvFileReader {
      *
      * @return the index of the closing quote, or -1 if the value continues on the next line
      */
-    private static int findClosingQuote(String value, String separator) {
-        for (int i = value.indexOf('"', 1); i > 0; i = value.indexOf('"', i + 1)) {
+    private static int findClosingQuote(String value, String separator, int start) {
+        for (int i = value.indexOf('"', start); i >= 0; i = value.indexOf('"', i + 1)) {
             if (value.startsWith("\"\"", i)) {
                 i++; // escaped quote
             } else if (i == value.length() - 1 || value.startsWith(separator, i + 1)) {

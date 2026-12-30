@@ -4261,7 +4261,7 @@
   {
     "id": "studio-jmeter-toolkit",
     "name": "Studio JMeter Toolkit",
-    "description": "All-in-one productivity suite for Apache JMeter: JSON/XML/SQL/GraphQL/Groovy payload beautifier & syntax validator; one-click auto correlation & response extractor (JSONPath, Regex, XPath, Boundary) from View Results Tree with NeoLoad-style search/replace; variable auto-complete, parameterization (UDV, CSV, properties) & 7-tab Variable Inspector; Little's Law dynamic pacing calculator; Aggregate Report SLA highlighter & copy/edit table tool; sampler name aligner, transaction child prefixer & enhanced Ctrl+F search; transaction-aware Compare JMX & Visual Hierarchy/API Dependency Mapper; Remote System Manager; opt-in JMX-only Git backup (GitHub/Bitbucket/GitLab) & offline snapshots; toolbar Undo/Redo; Dark Liquid Glass theme & Tamil UI.",
+    "description": "All-in-one productivity suite for Apache JMeter: JSON/XML/SQL/GraphQL/Groovy payload beautifier & syntax validator; one-click auto correlation & response extractor (JSONPath, Regex, XPath, Boundary) from View Results Tree with NeoLoad-style search/replace; parameterization (UDV, CSV, properties) & 7-tab Variable Inspector; Little's Law dynamic pacing calculator; Aggregate Report SLA highlighter, custom columns (Success/Fail counts) & copy/edit table tool; sampler name aligner, transaction child prefixer & enhanced Ctrl+F search; transaction-aware Compare JMX & Visual Hierarchy/API Dependency Mapper; Remote System Manager; opt-in JMX-only Git backup (GitHub/Bitbucket/GitLab) & offline snapshots; action-by-action Undo/Redo; large payload UI optimization & progress bar; Dark Liquid Glass theme & Tamil UI.",
     "screenshotUrl": "https://raw.githubusercontent.com/praveen2410-pk/jmeter-studio-toolkit/master/sample/sample_Image/f17.png",
     "helpUrl": "https://github.com/praveen2410-pk/jmeter-studio-toolkit#readme",
     "vendor": "Praveenkumar Mathiyazhagan",
@@ -4279,6 +4279,10 @@
       "1.0.0": {
         "changes": "Initial v1.0.0 release: Beautifier & Linter, Auto Correlation & Extractors, Variable Inspector & Parameterization, Sampler Aligner & TX Prefixing, Enhanced Ctrl+F Search, Aggregate Report SLA Highlighter & Copy/Edit Table, Dynamic Pacing (Little's Law), Compare JMX, Visual Mapper, Remote System Manager, Opt-in Git & Offline JMX Backup, 5-Step Toolbar Undo/Redo, Dark Liquid Glass Theme, and Tamil Language.",
         "downloadUrl": "https://github.com/praveen2410-pk/jmeter-studio-toolkit/releases/download/v1.0.0/studio-jmeter-plugin-1.0.0.jar"
+      },
+      "1.1.0": {
+        "changes": "Added Custom Aggregate Report Columns (show/hide/reorder including Success & Fail counts), Large Payload UI optimization with non-blocking toolbar progress bar & Cancel, redesigned Compare JMX, action-by-action Undo/Redo, JSON/Regex/Boundary correlation bug fixes, and removed variable auto-suggestion popup & About menu.",
+        "downloadUrl": "https://github.com/praveen2410-pk/jmeter-studio-toolkit/releases/download/v1.1.0/studio-jmeter-plugin-1.1.0.jar"
       }
     }
   },

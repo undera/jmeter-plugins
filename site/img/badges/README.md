@@ -1,7 +1,11 @@
 # JMeter Plugins Manager badges
 
-Choose a badge for your plugin's README or website. Each badge links to the
-[installation instructions](https://jmeter-plugins.org/wiki/PluginsManager/#installation-and-usage).
+Choose a badge for your plugin's README or website. Each badge should link to
+your plugin's catalogue search: `https://jmeter-plugins.org/?search=PLUGIN_ID`.
+
+Replace `PLUGIN_ID` with your plugin ID, as shown in the catalogue or the `id`
+field of your repository descriptor. For example, the Selenium/WebDriver Support
+plugin uses `https://jmeter-plugins.org/?search=jpgc-webdriver`.
 
 Copy one Markdown snippet for a fixed theme. To follow the reader's color scheme
 in a GitHub README or on a website, copy the HTML snippet instead.
@@ -14,19 +18,19 @@ in a GitHub README or on a website, copy the HTML snippet instead.
 **Markdown (light)**
 
 ```markdown
-[![Download from JMeter Plugins Manager](https://jmeter-plugins.org/img/badges/jmeter-plugins-manager-store-light.svg)](https://jmeter-plugins.org/wiki/PluginsManager/#installation-and-usage)
+[![Download from JMeter Plugins Manager](https://jmeter-plugins.org/img/badges/jmeter-plugins-manager-store-light.svg)](https://jmeter-plugins.org/?search=PLUGIN_ID)
 ```
 
 **Markdown (dark)**
 
 ```markdown
-[![Download from JMeter Plugins Manager](https://jmeter-plugins.org/img/badges/jmeter-plugins-manager-store-dark.svg)](https://jmeter-plugins.org/wiki/PluginsManager/#installation-and-usage)
+[![Download from JMeter Plugins Manager](https://jmeter-plugins.org/img/badges/jmeter-plugins-manager-store-dark.svg)](https://jmeter-plugins.org/?search=PLUGIN_ID)
 ```
 
 **HTML (automatic theme)**
 
 ```html
-<a href="https://jmeter-plugins.org/wiki/PluginsManager/#installation-and-usage">
+<a href="https://jmeter-plugins.org/?search=PLUGIN_ID">
   <picture>
     <source media="(prefers-color-scheme: dark)"
             srcset="https://jmeter-plugins.org/img/badges/jmeter-plugins-manager-store-dark.svg">
@@ -44,19 +48,19 @@ in a GitHub README or on a website, copy the HTML snippet instead.
 **Markdown (light)**
 
 ```markdown
-[![Install via JMeter Plugins Manager](https://jmeter-plugins.org/img/badges/jmeter-plugins-manager-compact-light.svg)](https://jmeter-plugins.org/wiki/PluginsManager/#installation-and-usage)
+[![Install via JMeter Plugins Manager](https://jmeter-plugins.org/img/badges/jmeter-plugins-manager-compact-light.svg)](https://jmeter-plugins.org/?search=PLUGIN_ID)
 ```
 
 **Markdown (dark)**
 
 ```markdown
-[![Install via JMeter Plugins Manager](https://jmeter-plugins.org/img/badges/jmeter-plugins-manager-compact-dark.svg)](https://jmeter-plugins.org/wiki/PluginsManager/#installation-and-usage)
+[![Install via JMeter Plugins Manager](https://jmeter-plugins.org/img/badges/jmeter-plugins-manager-compact-dark.svg)](https://jmeter-plugins.org/?search=PLUGIN_ID)
 ```
 
 **HTML (automatic theme)**
 
 ```html
-<a href="https://jmeter-plugins.org/wiki/PluginsManager/#installation-and-usage">
+<a href="https://jmeter-plugins.org/?search=PLUGIN_ID">
   <picture>
     <source media="(prefers-color-scheme: dark)"
             srcset="https://jmeter-plugins.org/img/badges/jmeter-plugins-manager-compact-dark.svg">
@@ -74,19 +78,19 @@ in a GitHub README or on a website, copy the HTML snippet instead.
 **Markdown (light)**
 
 ```markdown
-[![Download JMeter Plugins Manager](https://jmeter-plugins.org/img/badges/jmeter-plugins-manager-split-light.svg)](https://jmeter-plugins.org/wiki/PluginsManager/#installation-and-usage)
+[![Download JMeter Plugins Manager](https://jmeter-plugins.org/img/badges/jmeter-plugins-manager-split-light.svg)](https://jmeter-plugins.org/?search=PLUGIN_ID)
 ```
 
 **Markdown (dark)**
 
 ```markdown
-[![Download JMeter Plugins Manager](https://jmeter-plugins.org/img/badges/jmeter-plugins-manager-split-dark.svg)](https://jmeter-plugins.org/wiki/PluginsManager/#installation-and-usage)
+[![Download JMeter Plugins Manager](https://jmeter-plugins.org/img/badges/jmeter-plugins-manager-split-dark.svg)](https://jmeter-plugins.org/?search=PLUGIN_ID)
 ```
 
 **HTML (automatic theme)**
 
 ```html
-<a href="https://jmeter-plugins.org/wiki/PluginsManager/#installation-and-usage">
+<a href="https://jmeter-plugins.org/?search=PLUGIN_ID">
   <picture>
     <source media="(prefers-color-scheme: dark)"
             srcset="https://jmeter-plugins.org/img/badges/jmeter-plugins-manager-split-dark.svg">

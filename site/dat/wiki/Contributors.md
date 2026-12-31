@@ -25,3 +25,4 @@ Everyone who provided pull request or other contribution, deserves mentioning on
   - Ori Marko - Add caseFormat function to Custom JMeter Function
   - Mohamed Ibrahim - GCP PubSub plugin, DI-KafkaMeter plugin, Extended CSV dataset config plugin, Couchbase Plugin
   - Venkatesh T - AutoStop Plugin Enhancements
+  - NaveenKumar Namachivayam <https://qainsights.com> - Feather Wand - JMeter AI Agent

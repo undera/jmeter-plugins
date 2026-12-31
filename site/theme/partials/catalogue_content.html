@@ -35,20 +35,26 @@
         return values;
     }
 
-    function getParameterByName(name, url) {
-        if (!url) url = window.location.href;
-        name = name.replace(/[\[\]]/g, "\\$&");
-        var regex = new RegExp("[?&]" + name + "(=([^&#]*)|&|#|$)"),
-            results = regex.exec(url);
-        if (!results) return null;
-        if (!results[2]) return '';
-        return decodeURIComponent(results[2].replace(/\+/g, " "));
+    function getSearchQuery() {
+        return new URLSearchParams(window.location.search).get("search") || "";
+    }
+
+    function setSearchQuery(value) {
+        var params = new URLSearchParams(window.location.search);
+        if (value) {
+            params.set("search", value);
+        } else {
+            params.delete("search");
+        }
+        var queryString = params.toString();
+        var url = window.location.pathname + (queryString ? "?" + queryString : "") + window.location.hash;
+        window.history.replaceState(null, "", url);
     }
 
     $(function () {
         var plugins = [];
         var cat = $("#catalogue");
-        cat.find("input").val(getParameterByName("search"));
+        cat.find("input").val(getSearchQuery());
 
         function getSparkline(stats) {
             var pluginSpark = $("<div></div>").addClass("sparkline-container");
@@ -135,10 +141,10 @@
         }
 
         function refreshCatalogue() {
-            var cnt = 0;
             var list = cat.find(".list");
             list.empty();
             var filter = cat.find("input").val().toLowerCase();
+            var matches = [];
             console.log("Refresh", filter);
             for (var n = 0; n < plugins.length; n++) {
 
@@ -157,11 +163,24 @@
                     }
                 }
 
-                cnt++;
-                if (!filter && n >= 5) {
+                matches.push(plugin);
+            }
+            if (filter) {
+                matches.sort(function (a, b) {
+                    var aExact = a.id && a.id.toLowerCase() === filter;
+                    var bExact = b.id && b.id.toLowerCase() === filter;
+                    if (aExact === bExact) {
+                        return 0;
+                    }
+                    return aExact ? -1 : 1;
+                });
+            }
+            var cnt = matches.length;
+            for (var m = 0; m < matches.length; m++) {
+                if (!filter && m >= 5) {
                     continue;
                 }
-                list.append(getPluginCard(plugin));
+                list.append(getPluginCard(matches[m]));
             }
             cat.find(".count span").text(cnt);
             cat.find(".fa-spin").hide();
@@ -178,13 +197,12 @@
             var typingTimer;
             var doneTypingInterval = 200;
 
-            cat.find("input").on('keyup', function () {
+            cat.find("input").on('input', function () {
+                setSearchQuery($(this).val());
                 cat.find(".fa-spin").show();
                 clearTimeout(typingTimer);
                 typingTimer = setTimeout(refreshCatalogue, doneTypingInterval);
-            }).on('keydown', function () {
-                clearTimeout(typingTimer);
-            });//.change(refreshCatalogue);
+            });
 
             data.sort(function () {
                 return Math.random() > 0.5 ? 1 : -1;

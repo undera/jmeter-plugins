@@ -182,6 +182,40 @@ public class VariableFromCsvFileReaderTest {
         assertEquals(expected, instance.getDataAsMap("", ","));
     }
 
+    @Test
+    public void testQuotedValueOnMultipleLines() {
+        String[][] cases = {
+            {"12 Main St, Apt 4\nBoston", "12 Main St, Apt 4\nBoston"},
+            {"12 Main St\nBoston, MA", "12 Main St\nBoston, MA"},
+            {"12 Main St\nBoston, MA\nUSA", "12 Main St\nBoston, MA\nUSA"},
+            {"say \"\"hi\"\"\nbye", "say \"hi\"\nbye"},
+            {"a\n#5\nb", "a\n#5\nb"},
+            {"a\n\nb", "a\n\nb"}
+        };
+        for (String[] pair : cases) {
+            String csvData = "addr,\"" + pair[0] + "\"\nnext,2";
+            BufferedReader input = new BufferedReader(new StringReader(csvData));
+            VariableFromCsvFileReader instance = new VariableFromCsvFileReader(input);
+
+            Map<String, String> expected = new HashMap<>();
+            expected.put("p_addr", pair[1]);
+            expected.put("p_next", "2");
+            assertEquals(expected, instance.getDataAsMap("p_", ","));
+        }
+    }
+
+    @Test
+    public void testUnclosedQuotedValue() {
+        String csvData = "a,\"open\nb,2\nc,3";
+        BufferedReader input = new BufferedReader(new StringReader(csvData));
+        VariableFromCsvFileReader instance = new VariableFromCsvFileReader(input);
+
+        Map<String, String> expected = new HashMap<>();
+        expected.put("b", "2");
+        expected.put("c", "3");
+        assertEquals(expected, instance.getDataAsMap("", ","));
+    }
+
     /**
      * Test getDataAsMap() with a non-blank variable prefix.
      */

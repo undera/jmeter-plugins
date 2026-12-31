@@ -3502,6 +3502,22 @@
           "jmeter-core",
           "jmeter-components"
         ]
+      },
+      "4.2.1": {
+        "changes": "NEW: Last Run panel fixes, and minor improvements. Telemetry enabled by default (opt out via jmeter.ai.telemetry.enabled=false or FEATHER_WAND_TELEMETRY=0).",
+        "downloadUrl": "https://github.com/QAInsights/jmeter-ai/releases/download/v4.2.1/jmeter-agent-4.2.1.jar",
+        "depends": [
+          "jmeter-core",
+          "jmeter-components"
+        ]
+      },
+      "4.2.2": {
+        "changes": "NEW: Agents.md, Skills, improved UI/UX, and minor improvements. Telemetry enabled by default (opt out via jmeter.ai.telemetry.enabled=false or FEATHER_WAND_TELEMETRY=0).",
+        "downloadUrl": "https://github.com/QAInsights/jmeter-ai/releases/download/v4.2.2/jmeter-agent-4.2.2.jar",
+        "depends": [
+          "jmeter-core",
+          "jmeter-components"
+        ]
       }
     }
   },

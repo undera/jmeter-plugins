@@ -4331,5 +4331,26 @@
         "libs": {}
       }
     }
+  },
+  {
+    "id": "automatio-outside-view",
+    "name": "Outside View",
+    "description": "Sampler that opens a page in a browser outside your network while the load test runs, and returns what a visitor sees at that moment: a picture of the page, shown in View Results Tree and optionally saved to a folder, or its text, for a Response Assertion. Use it with one user next to the load. The page is opened by <a href=\"https://automatio.ai\">Automatio</a>, a paid service with free credits to start; the plugin needs an API key.",
+    "screenshotUrl": "https://raw.githubusercontent.com/automatio-co/jmeter-outside-view/main/docs/sampler.png",
+    "helpUrl": "https://github.com/automatio-co/jmeter-outside-view",
+    "vendor": "Automatio",
+    "markerClass": "ai.automatio.jmeter.OutsideViewSampler",
+    "componentClasses": [
+      "ai.automatio.jmeter.OutsideViewSampler"
+    ],
+    "versions": {
+      "1.0.0": {
+        "changes": "First version.",
+        "downloadUrl": "https://github.com/automatio-co/jmeter-outside-view/releases/download/v1.0.0/jmeter-outside-view-1.0.0.jar",
+        "depends": [
+          "jmeter-core"
+        ]
+      }
+    }
   }
 ]

@@ -23,7 +23,7 @@ server {
 
     location = /wiki/ { return 302 /wiki/Start/; }
     location = /install/ { return 302 /install/Install/; }
-    location = /catalogue/ { return 302 /; }
+    location = /catalogue/ { return 302 /$is_args$args; }
     location = /get/ { return 302 https://search.maven.org/remotecontent?filepath=kg/apc/jmeter-plugins-manager/1.12/jmeter-plugins-manager-1.12.jar; }
     location = /support/ { return 302 https://groups.google.com/forum/#!forum/jmeter-plugins; }
     location /editor/ { return 302 /editor/?utm_source=jpgc&utm_medium=banner&utm_campaign=menu; }

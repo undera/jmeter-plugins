@@ -4174,6 +4174,13 @@
         "depends": [
           "bzm-http2"
         ]
+      },
+      "0.1.3": {
+        "changes": "Fixes cases where the page sample was missing, misrouted or wrongly successful. Max parallel accepts variables. For details see https://github.com/DavBox/jmeter-page-load-group#changes",
+        "downloadUrl": "https://github.com/DavBox/jmeter-page-load-group/releases/download/v0.1.3/jmeter-page-load-group-0.1.3.jar",
+        "depends": [
+          "bzm-http2"
+        ]
       }
     }
   },

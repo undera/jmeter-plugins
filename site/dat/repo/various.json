@@ -4155,19 +4155,24 @@
   },
   {
     "id": "jmeter-import-plugin",
-    "name": "Postman, HAR & OpenAPI Importer",
-    "description": "Import Postman collections, HAR files, and Swagger/OpenAPI (JSON/YAML) specs into Apache JMeter (.jmx) test plans directly from the Tools menu. Supports GraphQL, environments, host filtering, and offline conversion.",
+    "name": "Postman, HAR & Script Importer",
+    "description": "Import scripts and collections into Apache JMeter (.jmx) offline.<ol><li>Postman Collections v2.0/v2.1 &amp; Environments</li><li>HAR 1.2 Files</li><li>Swagger &amp; OpenAPI 2.0/3.x (JSON/YAML)</li><li>k6 Scripts (.js/.mjs/.ts)</li><li>Locust Scripts (.py)</li><li>Gatling Simulations (Java, Scala, Kotlin)</li><li>LoadRunner / VuGen (.c/.usr/.prm)</li><li>NeoLoad Projects (XML/JSON/YAML)</li><li>ZIP Archives (mixed formats &amp; nested zips)</li><li>GraphQL Sampler Support</li><li>Auto Correlation (JSON, XPath2, Regex &amp; Headers)</li><li>Assertions, Timers, Transactions &amp; CSV Data Sets</li><li>Request Preview, Host Filter &amp; Conversion Report</li><li>CLI Converter &amp; Single Resizable Window</li></ol>",
+    "screenshotUrl": "https://raw.githubusercontent.com/praveen2410-pk/jmeter-import-plugin/main/docs/images/import-preview.png",
+    "helpUrl": "https://github.com/praveen2410-pk/jmeter-import-plugin#readme",
     "vendor": "Praveenkumar Mathiyazhagan",
-    "screenshotUrl": "https://raw.githubusercontent.com/praveen2410-pk/jmeter-import-plugin/main/docs/samples/sc1.png",
-    "helpUrl": "https://github.com/praveen2410-pk/jmeter-import-plugin/blob/main/README.md",
     "markerClass": "com.localtools.jmeter.importer.ImportCommand",
     "componentClasses": [
       "com.localtools.jmeter.importer.ImportCommand",
       "com.localtools.jmeter.importer.ImportDialog"
     ],
+    "canUninstall": true,
     "versions": {
+      "1.3.1": {
+        "changes": "Added k6, Locust, Gatling (Java/Scala/Kotlin), LoadRunner (.c/.usr/.prm), NeoLoad, and ZIP archive import; JSON/XPath/Regex/header extractors, text assertions, CSV Data Set Configs, conversion report, single resizable window, Postman Groovy fix, and Test Plan GUI NPE fix.",
+        "downloadUrl": "https://github.com/praveen2410-pk/jmeter-import-plugin/releases/download/v1.3.1/jmeter-import-plugin-1.3.1.jar"
+      },
       "1.1.0": {
-        "changes": "Import dialog with request preview and host filter; HAR timers, cookies, assertions and pages; Postman environments, OAuth2, scripts as JSR223 processors and test assertions; Swagger/OpenAPI 2.0/3.x JSON and YAML; GraphQL sampler support and CLI converter. For more details see: https://github.com/praveen2410-pk/jmeter-import-plugin/releases",
+        "changes": "Import dialog with request preview and host filter; HAR timers, cookies, assertions and pages; Postman environments, OAuth2, scripts as JSR223 processors and test assertions; Swagger/OpenAPI 2.0/3.x JSON and YAML; GraphQL sampler support and CLI converter.",
         "downloadUrl": "https://github.com/praveen2410-pk/jmeter-import-plugin/releases/download/v1.1.0/jmeter-import-plugin-1.1.0.jar"
       }
     }
@@ -4203,7 +4208,7 @@
   {
     "id": "jmeter-a2a-plugin",
     "name": "A2A Protocol Plugin",
-    "description": "Load and performance testing plugin for Generative AI, LLM, and Agentic AI systems using the Agent2Agent (A2A) protocol.<ol><li>A2A AI Client Simulation</li><li>Agent Card Discovery</li><li>SendMessage Support</li><li>Conditional Async GetTask Polling</li><li>View Results Tree Sub-Results</li><li>A2A Workflow Listener</li><li>A2A v1.0 &amp; v0.3 Support</li><li>JSON-RPC 2.0 &amp; HTTP+JSON REST</li></ol>",
+    "description": "Load and performance testing plugin for Generative AI, LLM, and Agentic AI systems using the Agent2Agent (A2A) protocol (v1.0 &amp; v0.3; JSON-RPC 2.0 &amp; HTTP+JSON REST).<ul><li>Agent Card discovery, custom headers &amp; multi-turn <code>contextId</code> correlation</li><li><code>SendMessage</code>, conditional async <code>GetTask</code> polling &amp; SSE streaming (TTFT)</li><li>A2A Workflow Listener with JTL reload merge &amp; CSV stage export</li><li>View Results Tree sub-result inspection (<code>AC</code> / <code>SM</code> / <code>TT</code>)</li></ul>",
     "screenshotUrl": "https://raw.githubusercontent.com/praveen2410-pk/jmeter-a2a-plugin/main/sample/Code_Generated_Image.png",
     "helpUrl": "https://github.com/praveen2410-pk/jmeter-a2a-plugin",
     "vendor": "Praveenkumar Mathiyazhagan",
@@ -4213,6 +4218,7 @@
       "com.a2a.jmeter.sampler.A2ASamplerGui",
       "com.a2a.jmeter.listener.A2AWorkflowListener"
     ],
+    "canUninstall": true,
     "versions": {
       "1.0.0": {
         "changes": "Initial v1.0.0 release supporting A2A v1.0, v0.3, and HTTP+JSON REST with conditional task polling.",
@@ -4229,6 +4235,10 @@
       "1.1.0": {
         "changes": "v1.1.0 feature release with A2A protocol and workflow enhancements and support SSE + TTFT",
         "downloadUrl": "https://github.com/praveen2410-pk/jmeter-a2a-plugin/releases/download/v1.1.0/jmeter-a2a-plugin-1.1.0.jar"
+      },
+      "1.1.1": {
+        "changes": "Fixed A2A REST/SSE edge cases, IPv6 proxy rewrites, malformed Agent Card caching and CSV export locking and escaping.",
+        "downloadUrl": "https://github.com/praveen2410-pk/jmeter-a2a-plugin/releases/download/v1.1.1/jmeter-a2a-plugin-1.1.1.jar"
       }
     }
   },

@@ -4214,7 +4214,7 @@
         "downloadUrl": "https://github.com/praveen2410-pk/jmeter-a2a-plugin/releases/download/v1.1.0/jmeter-a2a-plugin-1.1.0.jar"
       },
       "1.1.1": {
-        "changes": "Fixed A2A REST/SSE edge cases, IPv6 proxy rewrites, malformed Agent Card caching, and CSV export locking and escaping. Updated jackson-databind to 2.18.13 for CVE-2026-110879 and expanded the test suite.",
+        "changes": "Fixed A2A REST/SSE edge cases, IPv6 proxy rewrites, malformed Agent Card caching and CSV export locking and escaping.",
         "downloadUrl": "https://github.com/praveen2410-pk/jmeter-a2a-plugin/releases/download/v1.1.1/jmeter-a2a-plugin-1.1.1.jar"
       }
     }
